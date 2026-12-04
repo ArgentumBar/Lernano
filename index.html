@@ -447,8 +447,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
-const APP_VERSION = 5;
-const WHATS_NEW = 'Neu: Deine Landschaft liegt jetzt im Alpstein – mit Säntis, Seealpsee und Appenzeller Haus. Und die Leiste unten ist schöner.';
+const APP_VERSION = 6;
+const WHATS_NEW = 'Neu: Deine Landschaft ist jetzt ein echtes Alpstein-Foto! Mit jeder richtigen Voci-Antwort verschwindet der Nebel an einer neuen Stelle.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -911,7 +911,7 @@ function awardAcc(){
   if (r) { const a = ACC[S.acc-1]; if (!S.accEq[a.slot]) S.accEq[a.slot] = a.id; }
   return r;
 }
-function landIcon(n){ return landscapeSVG(n).replace('<svg ','<svg width="48" height="48" preserveAspectRatio="xMidYMid slice" '); }
+function landIcon(n){ return landItemIcon(n); }
 function toast(r){ return el('div',{class:'toast'}, el('span',{class:'ic', html:r.html}), el('div',{}, el('div',{style:'font-size:12px;color:var(--yellow)', text:r.label}), el('div',{style:"font-family:'Baloo 2',sans-serif;font-size:18px", text:r.name}))); }
 
 /* ================= Voci ================= */
@@ -1199,7 +1199,7 @@ function renderPets(){
 function renderLand(){
   const n = landCount();
   $('#landBox').innerHTML = landscapeSVG(n);
-  $('#landInfo').textContent = n >= LAND_ITEMS.length ? 'Deine Landschaft ist komplett – wunderschön!' : n + ' von ' + LAND_ITEMS.length + ' Teilen. Jede richtige Voci-Antwort (Englisch oder Französisch) bringt ein neues Teil.';
+  $('#landInfo').textContent = n >= LAND_ITEMS.length ? 'Der Nebel ist weg – dein Alpstein-Panorama ist komplett!' : n + ' von ' + LAND_ITEMS.length + ' Stellen sind sichtbar. Jede richtige Voci-Antwort (Englisch oder Französisch) lässt den Nebel an einer neuen Stelle verschwinden.';
   const g = $('#landGrid'); g.textContent=''; g.className = 'tags';
   LAND_ITEMS.slice(0, n).forEach(it=>g.append(el('span',{class:'tag', text:it.name})));
   if (n < LAND_ITEMS.length) g.append(el('span',{class:'tag next', text:'Nächstes: geheim – noch 1 richtige Antwort'}));
