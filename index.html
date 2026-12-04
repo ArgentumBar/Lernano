@@ -117,6 +117,11 @@ nav.tabs button[aria-current="page"]{color:var(--pinkT);font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .t4{background:#B79CFF}.t5{background:#FFB36B}
+.updbar{position:sticky;top:calc(env(safe-area-inset-top) + 8px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.updbar,.newsbar{z-index:15;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:20px;margin-bottom:14px;font-weight:800;line-height:1.3}
+.updbar{background:var(--yellow);color:var(--ink)}
+.newsbar{background:var(--mint);color:var(--ink);font-weight:700}
+.updbtn{min-height:44px;padding:8px 14px;border:none;border-radius:22px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
 .t7{background:#6FD3FF}
 .t8{background:#A8E06C}
 .t9{background:#FF8A80}
@@ -158,6 +163,15 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
 <div class="app" id="app">
   <div class="blob" style="top:-90px;right:-90px;width:260px;height:260px;background:#3D2670"></div>
   <div class="blob" style="top:540px;left:-120px;width:240px;height:240px;background:#35215F"></div>
+  <div class="updbar" id="updBar" role="status" hidden>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+    <span style="flex:1">Eine neue Version von Lernano ist da!</span>
+    <button class="updbtn" id="updNow">Jetzt aktualisieren</button>
+  </div>
+  <div class="newsbar" id="newsBar" role="status" hidden>
+    <span style="flex:1"><b>Lernano ist auf dem neuesten Stand!</b><br><span id="newsText"></span></span>
+    <button class="updbtn" id="newsOk" aria-label="Hinweis schliessen">OK</button>
+  </div>
 
     <!-- START -->
   <section class="screen active" id="s-home" aria-labelledby="h-home">
@@ -198,8 +212,10 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
     </div>
     <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
       <button class="parentlink" data-go="backup">Fortschritt sichern</button>
+      <button class="parentlink" id="updCheck" hidden>Nach Updates suchen</button>
       <button class="parentlink" data-go="parents" id="parentLink">Für Eltern: neue Themen erstellen</button>
     </div>
+    <div id="updMsg" class="muted small" aria-live="polite" style="text-align:center;font-weight:700;margin-top:-8px"></div>
   </section>
 
   <!-- FACH -->
@@ -422,6 +438,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
+const APP_VERSION = 4;
+const WHATS_NEW = 'Neu: Updates installierst du jetzt direkt hier in der App – einfach auf «Jetzt aktualisieren» tippen.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -1513,15 +1531,64 @@ function renderAll(){
 }
 loadLocal();
 if (!(window.claude && typeof claude.use === 'function')) { const pl = $('#parentLink'); if (pl) pl.hidden = true; }
+
+/* ================= Updates (nur in der installierten Web-App) ================= */
+const CAN_UPDATE = 'serviceWorker' in navigator && !(window.claude && typeof claude.use === 'function') && (location.protocol === 'https:' || location.hostname === 'localhost');
+let swReg = null, wantReload = false, lastCheck = 0;
+function updMsg(t){ $('#updMsg').textContent = t || ''; }
+function waitingIsNewer(){
+  const w = swReg && swReg.waiting; if (!w) return Promise.resolve(false);
+  return new Promise(res=>{
+    const ch = new MessageChannel(); let done = false;
+    ch.port1.onmessage = e => { done = true; res(Number(String(e.data).replace(/\D/g,'')) > APP_VERSION); };
+    try { w.postMessage({type:'version'}, [ch.port2]); } catch(e){ res(true); return; }
+    setTimeout(()=>{ if (!done) res(true); }, 1500);
+  });
+}
+async function showUpdate(){ if (await waitingIsNewer()) { $('#updBar').hidden = false; updMsg(''); } }
+function watchInstalling(w){
+  if (!w) return;
+  w.addEventListener('statechange', ()=>{ if (w.state === 'installed' && navigator.serviceWorker.controller) setTimeout(()=>{ if (swReg && swReg.waiting) showUpdate(); }, 1200); });
+}
+async function checkForUpdate(manual){
+  if (!swReg) { if (manual) updMsg('Updates gehen nur in der installierten App.'); return; }
+  lastCheck = Date.now();
+  if (manual && navigator.onLine === false) { updMsg('Keine Internetverbindung – versuch es später nochmal.'); return; }
+  if (manual) updMsg('Suche nach Updates …');
+  try { await swReg.update(); }
+  catch(e) { if (manual) updMsg('Keine Internetverbindung – versuch es später nochmal.'); return; }
+  if (swReg.waiting && navigator.serviceWorker.controller) return showUpdate();
+  if (swReg.installing) { if (manual) updMsg('Neue Version wird geladen …'); watchInstalling(swReg.installing); return; }
+  if (manual) updMsg('Du hast schon die neueste Version (Version ' + APP_VERSION + ').');
+}
+async function initUpdates(){
+  if (!CAN_UPDATE) return;
+  $('#updCheck').hidden = false;
+  try {
+    const last = Number(localStorage.getItem('lernano-version') || (localStorage.getItem(LS_KEY) ? 3 : 0));
+    if (last && last < APP_VERSION) { $('#newsText').textContent = WHATS_NEW; $('#newsBar').hidden = false; }
+    localStorage.setItem('lernano-version', String(APP_VERSION));
+  } catch(e){}
+  try { swReg = await navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}); } catch(e) { return; }
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if (wantReload) { wantReload = false; location.reload(); } });
+  if (swReg.waiting && navigator.serviceWorker.controller) showUpdate();
+  swReg.addEventListener('updatefound', ()=>watchInstalling(swReg.installing));
+  checkForUpdate(false);
+  document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && Date.now() - lastCheck > 60000) checkForUpdate(false); });
+}
+$('#updCheck').addEventListener('click', ()=>checkForUpdate(true));
+$('#updNow').addEventListener('click', ()=>{
+  save();
+  $('#updNow').textContent = 'Wird installiert …'; $('#updNow').disabled = true;
+  if (swReg && swReg.waiting) { wantReload = true; swReg.waiting.postMessage('skipWaiting'); setTimeout(()=>location.reload(), 4000); }
+  else location.reload();
+});
+$('#newsOk').addEventListener('click', ()=>{ $('#newsBar').hidden = true; });
+if (navigator.storage && navigator.storage.persist && CAN_UPDATE) navigator.storage.persist().catch(()=>{});
+initUpdates();
 renderAll();
 if (window.claude && typeof claude.use === 'function') initDb();
 </script>
 
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
-if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-</script>
 </body>
 </html>
