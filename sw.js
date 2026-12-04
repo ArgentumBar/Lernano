@@ -1,5 +1,5 @@
 // Lernano – Offline-Speicher und Updates. Version wird vom Build-Skript gesetzt.
-const CACHE = 'lernano-v4';
+const CACHE = 'lernano-v5';
 const ASSETS = ['./', 'index.html', 'art.js', 'scene.js', 'topics.js', 'mary.png', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
