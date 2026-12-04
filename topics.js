@@ -207,3 +207,103 @@ BUILTIN_TOPICS.push(
   ]
 }
 );
+
+// Chemie
+BUILTIN_TOPICS.push(
+{
+  id: 'chem-elemente', type: 'chemie', title: 'Die chemischen Elemente', level: '6. Klasse / Sek',
+  summary: {
+    sections: [
+      {heading: 'Was ist ein Element?', points: [
+        'Ein Element ist ein Reinstoff, der sich chemisch nicht in einfachere Stoffe zerlegen lässt.',
+        'Jedes Element besteht aus nur einer Atomsorte.',
+        'Heute kennt man 118 Elemente. Rund 90 davon kommen in der Natur vor, die anderen wurden im Labor hergestellt.'
+      ]},
+      {heading: 'Das Atom', points: [
+        'Im Atomkern sind Protonen (positiv geladen) und Neutronen (nicht geladen).',
+        'Um den Kern herum, in der Atomhülle, sind die Elektronen (negativ geladen).',
+        'Die Anzahl Protonen bestimmt, welches Element es ist. Das ist die Ordnungszahl: Wasserstoff hat 1 Proton, Kohlenstoff 6, Sauerstoff 8.'
+      ]},
+      {heading: 'Elementsymbole', points: [
+        'Jedes Element hat ein Symbol aus einem oder zwei Buchstaben: der erste gross, der zweite klein (z. B. H, He, Fe).',
+        'Viele Symbole kommen aus dem Lateinischen: Fe von «ferrum» (Eisen), Au von «aurum» (Gold).'
+      ]},
+      {heading: 'Das Periodensystem', points: [
+        'Dmitri Mendelejew ordnete 1869 die Elemente in einer Tabelle – gleichzeitig auch Lothar Meyer.',
+        'Die Elemente stehen nach ihrer Ordnungszahl geordnet.',
+        'Die Zeilen heissen Perioden (7), die Spalten Gruppen (18). Elemente in derselben Gruppe haben ähnliche Eigenschaften.'
+      ]},
+      {heading: 'Metalle, Nichtmetalle, Edelgase', points: [
+        'Die meisten Elemente sind Metalle: Sie glänzen, leiten Strom und Wärme gut und lassen sich verformen (z. B. Eisen, Kupfer, Gold).',
+        'Nichtmetalle sind z. B. Sauerstoff, Stickstoff, Kohlenstoff und Schwefel.',
+        'Edelgase (z. B. Helium, Neon, Argon) stehen ganz rechts und reagieren fast nicht mit anderen Stoffen.'
+      ]},
+      {heading: 'Elemente im Alltag', points: [
+        'Die Luft besteht vor allem aus Stickstoff (etwa 78 %) und Sauerstoff (etwa 21 %).',
+        'Das häufigste Element im Weltall ist Wasserstoff.'
+      ]}
+    ],
+    lernziele: [
+      'Ich kann erklären, was ein chemisches Element ist.',
+      'Ich kann den Aufbau eines Atoms beschreiben.',
+      'Ich kann erklären, wie das Periodensystem aufgebaut ist.'
+    ]
+  },
+  questions: [
+    {q: 'Was ist ein chemisches Element?', a: 'Ein Reinstoff, der chemisch nicht weiter zerlegt werden kann und aus nur einer Atomsorte besteht.'},
+    {q: 'Woraus besteht ein Atom?', a: 'Aus einem Atomkern mit Protonen und Neutronen und einer Hülle mit Elektronen.'},
+    {q: 'Was gibt die Ordnungszahl an?', a: 'Wie viele Protonen ein Atom im Kern hat. Sie bestimmt, welches Element es ist.'},
+    {q: 'Wer hat 1869 das Periodensystem aufgestellt?', a: 'Dmitri Mendelejew (gleichzeitig auch Lothar Meyer).'},
+    {q: 'Wie sind die Elemente im Periodensystem geordnet?', a: 'Nach der Ordnungszahl, in Zeilen (Perioden) und Spalten (Gruppen). Elemente einer Gruppe haben ähnliche Eigenschaften.'},
+    {q: 'Nenne drei Eigenschaften von Metallen.', a: 'Sie glänzen, leiten Strom und Wärme gut und lassen sich verformen.'},
+    {q: 'Was ist besonders an Edelgasen? Nenne ein Beispiel.', a: 'Sie reagieren fast nicht mit anderen Stoffen, z. B. Helium, Neon oder Argon.'},
+    {q: 'Aus welchen zwei Elementen besteht die Luft hauptsächlich?', a: 'Aus Stickstoff (etwa 78 %) und Sauerstoff (etwa 21 %).'}
+  ]
+},
+{
+  id: 'chem-symbole', type: 'chemie', title: 'Wichtige Elemente und ihre Symbole', level: '6. Klasse / Sek',
+  summary: {
+    sections: [
+      {heading: 'Gase', points: [
+        'Wasserstoff – H – Ordnungszahl 1: das leichteste Element.',
+        'Helium – He – 2: Edelgas, macht Ballone leicht.',
+        'Stickstoff – N – 7: grösster Teil der Luft.',
+        'Sauerstoff – O – 8: brauchen wir zum Atmen.',
+        'Chlor – Cl – 17: tötet Keime, z. B. im Schwimmbad.'
+      ]},
+      {heading: 'Nichtmetalle und Halbmetalle', points: [
+        'Kohlenstoff – C – 6: Diamant und Grafit (Bleistiftmine).',
+        'Silicium – Si – 14: Sand und Computerchips.',
+        'Schwefel – S – 16: gelb, riecht nach faulen Eiern, wenn er verbrennt.'
+      ]},
+      {heading: 'Metalle', points: [
+        'Natrium – Na – 11: steckt im Kochsalz.',
+        'Aluminium – Al – 13: Alufolie und Getränkedosen.',
+        'Calcium – Ca – 20: Knochen, Zähne und Kalk.',
+        'Eisen – Fe – 26: Stahl, Nägel, auch im Blut.',
+        'Kupfer – Cu – 29: Stromkabel.',
+        'Silber – Ag – 47: Schmuck und Besteck.',
+        'Gold – Au – 79: Schmuck, rostet nie.',
+        'Quecksilber – Hg – 80: das einzige Metall, das bei Zimmertemperatur flüssig ist.'
+      ]},
+      {heading: 'Merktricks: lateinische Namen', points: [
+        'Fe = ferrum (Eisen), Cu = cuprum (Kupfer), Ag = argentum (Silber), Au = aurum (Gold), Hg = hydrargyrum (Quecksilber), Na = natrium (Natrium).'
+      ]}
+    ],
+    lernziele: [
+      'Ich kenne die Symbole von wichtigen Elementen.',
+      'Ich weiss, wo diese Elemente im Alltag vorkommen.'
+    ]
+  },
+  questions: [
+    {q: 'Welches Element hat das Symbol O?', a: 'Sauerstoff.'},
+    {q: 'Welches Symbol hat Eisen?', a: 'Fe (von lateinisch «ferrum»).'},
+    {q: 'Für welches Element steht das Symbol Au?', a: 'Gold (lateinisch «aurum»).'},
+    {q: 'Welches Element hat die Ordnungszahl 1?', a: 'Wasserstoff (H).'},
+    {q: 'Welches Symbol hat Kupfer?', a: 'Cu (lateinisch «cuprum»).'},
+    {q: 'Welches Metall ist bei Zimmertemperatur flüssig?', a: 'Quecksilber (Hg).'},
+    {q: 'Aus welchem Element bestehen Diamanten und Bleistiftminen?', a: 'Aus Kohlenstoff (C).'},
+    {q: 'Welches Symbol hat Silber, und woher kommt es?', a: 'Ag, vom lateinischen «argentum».'}
+  ]
+}
+);

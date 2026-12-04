@@ -45,35 +45,3 @@ function landscapeSVG(n){
 </svg>`;
 }
 
-// Haustier-Accessoires: (x,y) = Ankerpunkt
-const PET_ANCHORS = {
-  cat:   {head:[70,30], eyes:[70,62], neck:[70,93], ear:[47,30], ear2:[93,30]},
-  dog:   {head:[70,30], eyes:[70,58], neck:[70,95], ear:[40,42], ear2:[100,42]},
-  bunny: {head:[70,38], eyes:[70,64], neck:[70,97], ear:[55,2],  ear2:[85,2]}
-};
-const ACC = [
-  {id:'collar', name:'Halsband', slot:'neck', at:'neck', svg:(x,y)=>`<path d="M${x-24} ${y-3} Q${x} ${y+9} ${x+24} ${y-3}" stroke="#2B1A4F" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${x-24} ${y-3} Q${x} ${y+9} ${x+24} ${y-3}" stroke="#E0438E" stroke-width="5" fill="none" stroke-linecap="round"/>`},
-  {id:'bow', name:'Schleife', slot:'ear', at:'ear', svg:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-15) scale(.7)"><path d="M0 0 C-10 -14 -26 -10 -24 2 C-22 12 -10 10 0 0 Z M0 0 C10 -14 26 -10 24 2 C22 12 10 10 0 0 Z" fill="#FF6FAE" stroke="#2B1A4F" stroke-width="2"/><circle r="5" fill="#E0438E" stroke="#2B1A4F" stroke-width="1.5"/></g>`},
-  {id:'partyhat', name:'Partyhut', slot:'head', at:'head', svg:(x,y)=>`<g transform="translate(${x} ${y+4})"><path d="M-14 0 L0 -30 L14 0 Z" fill="#7CF0D6" stroke="#2B1A4F" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -9 L9 -9 M-5 -19 L5 -19" stroke="#FF5FA8" stroke-width="3"/><circle cy="-32" r="4.5" fill="#FFD86B" stroke="#2B1A4F" stroke-width="1.5"/></g>`},
-  {id:'sunglasses', name:'Sonnenbrille', slot:'eyes', at:'eyes', svg:(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-24" y="-7" width="19" height="14" rx="5" fill="#2B1A4F"/><rect x="5" y="-7" width="19" height="14" rx="5" fill="#2B1A4F"/><path d="M-5 -2 H5" stroke="#2B1A4F" stroke-width="3"/><path d="M-20 -3 L-14 -3 M9 -3 L15 -3" stroke="#7CF0D6" stroke-width="2" stroke-linecap="round"/></g>`},
-  {id:'flower', name:'Blume', slot:'flower', at:'ear2', svg:(x,y)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cx="${(7*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(7*Math.sin(a*Math.PI/180)).toFixed(1)}" r="5.5" fill="#FFD86B" stroke="#2B1A4F" stroke-width="1.2"/>`).join('')}<circle r="4" fill="#FF8A3D"/></g>`},
-  {id:'bowtie', name:'Fliege', slot:'neck', at:'neck', svg:(x,y)=>`<g transform="translate(${x} ${y+4})"><path d="M0 0 L-14 -8 L-14 8 Z M0 0 L14 -8 L14 8 Z" fill="#5BB8F0" stroke="#2B1A4F" stroke-width="2" stroke-linejoin="round"/><circle r="4" fill="#2B1A4F"/></g>`},
-  {id:'scarf', name:'Schal', slot:'neck', at:'neck', svg:(x,y)=>`<path d="M${x-26} ${y-4} Q${x} ${y+12} ${x+26} ${y-4} L${x+24} ${y+4} Q${x} ${y+20} ${x-24} ${y+4} Z" fill="#FF5FA8" stroke="#2B1A4F" stroke-width="2"/><path d="M${x+10} ${y+8} L${x+14} ${y+30} L${x+24} ${y+28} L${x+18} ${y+6} Z" fill="#FF5FA8" stroke="#2B1A4F" stroke-width="2"/><path d="M${x+13} ${y+16} L${x+21} ${y+15} M${x+14} ${y+22} L${x+22} ${y+21}" stroke="#FFFFFF" stroke-width="2"/>`},
-  {id:'crown', name:'Krönchen', slot:'head', at:'head', svg:(x,y)=>`<g transform="translate(${x} ${y+4})"><path d="M-16 0 L-16 -16 L-8 -8 L0 -20 L8 -8 L16 -16 L16 0 Z" fill="#FFD86B" stroke="#2B1A4F" stroke-width="2" stroke-linejoin="round"/><circle cy="-6" r="3" fill="#FF5FA8"/></g>`},
-  {id:'bell', name:'Glöckchen', slot:'charm', at:'neck', svg:(x,y)=>`<g transform="translate(${x} ${y+9})"><circle r="6.5" fill="#FFD86B" stroke="#2B1A4F" stroke-width="1.8"/><path d="M-4 1 H4" stroke="#2B1A4F" stroke-width="1.5"/><circle cy="3" r="1.4" fill="#2B1A4F"/></g>`},
-  {id:'heartglasses', name:'Herzbrille', slot:'eyes', at:'eyes', svg:(x,y)=>`<g transform="translate(${x} ${y})">${[-13,13].map(dx=>`<path transform="translate(${dx} 0)" d="M0 7 L-9 -1 A5 5 0 0 1 0 -6 A5 5 0 0 1 9 -1 Z" fill="#FF5FA8" stroke="#2B1A4F" stroke-width="1.8" stroke-linejoin="round"/>`).join('')}<path d="M-4 -2 H4" stroke="#2B1A4F" stroke-width="2"/></g>`},
-  {id:'wizard', name:'Zauberhut', slot:'head', at:'head', svg:(x,y)=>`<g transform="translate(${x} ${y+4})"><ellipse rx="22" ry="5" fill="#5B3FA6" stroke="#2B1A4F" stroke-width="2"/><path d="M-13 -2 L4 -44 L13 -2 Z" fill="#7A5BD0" stroke="#2B1A4F" stroke-width="2" stroke-linejoin="round"/><path d="M0 -22 l1.6 3.4 3.6.5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#FFD86B"/></g>`},
-  {id:'glitter', name:'Glitzer', slot:'extra', at:'eyes', svg:(x,y)=>[[-50,-30,1],[48,-20,.8],[-44,30,.7],[50,40,.9]].map(([dx,dy,s],i)=>`<path class="tw d${i%3}" transform="translate(${x+dx} ${y+dy}) scale(${s*.6})" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="${['#FFD86B','#7CF0D6','#FF8CC6'][i%3]}"/>`).join('')}
-];
-function petAccSVG(pet, equipped){
-  const A = PET_ANCHORS[pet]; if (!A) return '';
-  const order = ['scarf','collar','bowtie','bell','bow','flower','partyhat','crown','wizard','sunglasses','heartglasses','glitter'];
-  return order.filter(id=>equipped && Object.values(equipped).includes(id)).map(id=>{ const a = ACC.find(x=>x.id===id); const [x,y] = A[a.at]; return a.svg(x,y); }).join('');
-}
-function accIcon(id){
-  const a = ACC.find(x=>x.id===id);
-  if (id === 'glitter') return `<svg viewBox="-30 -30 60 60" width="44" height="44" aria-hidden="true"><path d="M-6 -22 L-2 -10 L10 -6 L-2 -2 L-6 10 L-10 -2 L-22 -6 L-10 -10 Z" fill="#FFD86B"/><path d="M14 4 L16.5 11.5 L24 14 L16.5 16.5 L14 24 L11.5 16.5 L4 14 L11.5 11.5 Z" fill="#7CF0D6"/></svg>`;
-  const y = id==='bell' ? 22 : a.at==='neck' ? 22 : a.at==='head' ? 40 : 30;
-  const k = id==='bell' ? 2.6 : a.at==='neck' ? 1.2 : 1.5;
-  return `<svg viewBox="0 0 60 60" width="44" height="44" aria-hidden="true"><g transform="translate(30 30) scale(${k}) translate(-30 -30)">${a.svg(30, y)}</g></svg>`;
-}

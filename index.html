@@ -117,6 +117,7 @@ nav.tabs button[aria-current="page"]{color:var(--pinkT);font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .t4{background:#B79CFF}.t5{background:#FFB36B}
+.t7{background:#6FD3FF}
 .t6{background:var(--card);color:#fff;border:2px dashed var(--pinkT)!important}
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .subjects .tile{min-height:76px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
@@ -188,6 +189,7 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
       <button class="tile t2" data-subject="en"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span><b>Englisch</b><span class="tcount" data-count="en"></span></span></button>
       <button class="tile t4" data-subject="fr"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M12 3 7 21M12 3l5 18"/><path d="M8.5 15h7M10 10h4"/></svg><span><b>Französisch</b><span class="tcount" data-count="fr"></span></span></button>
       <button class="tile t5" data-subject="mathe"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span><b>Mathe</b><span class="tcount" data-count="mathe"></span></span></button>
+      <button class="tile t7" data-subject="chemie"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/><circle cx="10" cy="18" r="0.8" fill="currentColor"/><circle cx="14" cy="17" r="0.8" fill="currentColor"/></svg><span><b>Chemie</b><span class="tcount" data-count="chemie"></span></span></button>
       <button class="tile t6" data-go="add"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span><b>Neu</b><span>Code ein&shy;fügen</span></span></button>
     </div>
     <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
@@ -357,7 +359,7 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
   <!-- GARDEROBE -->
   <section class="screen" id="s-wardrobe" aria-labelledby="h-wardrobe">
     <h1 id="h-wardrobe" style="font-size:34px;font-weight:800">Garderobe</h1>
-    <div class="hintpill">Belohnungen aus NMG und Deutsch: Jedes geschaffte Thema bringt Mary etwas Neues.</div>
+    <div class="hintpill">Belohnungen aus NMG, Deutsch und Chemie: Jedes geschaffte Thema bringt Mary etwas Neues.</div>
     <div class="card" style="border-radius:32px"><div class="stage" id="wardStage" style="height:280px"><div class="glow"></div></div></div>
     <div class="grid2" id="itemGrid"></div>
   </section>
@@ -389,7 +391,7 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
   <button data-tab="land"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 7-11 4 6 3-4 6 9Z"/><circle cx="17" cy="5" r="2"/></svg>Landschaft</button>
 </nav>
 
-<script src="overlays.js"></script>
+<script src="art.js"></script>
 <script src="scene.js"></script>
 <script src="topics.js"></script>
 <script>
@@ -411,7 +413,8 @@ const SUBJECTS = {
   deutsch: {name:'Deutsch',     kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   en:      {name:'Englisch',    kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
   fr:      {name:'Französisch', kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
-  mathe:   {name:'Mathe',       kind:'mathe', hint:'Jede richtige Rechnung gibt deinem Haustier ein Accessoire.'}
+  mathe:   {name:'Mathe',       kind:'mathe', hint:'Jede richtige Rechnung gibt deinem Haustier ein Accessoire.'},
+  chemie:  {name:'Chemie',      kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'}
 };
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
@@ -490,13 +493,15 @@ async function initDb(){
 }
 
 /* ================= Figur & Haustier ================= */
-function petLayer(pet){ return PETS[pet] + '<g transform="translate(22 752)">' + petAccSVG(pet, S.accEq) + '</g>'; }
+function petLayer(pet){ return petSVG(pet, 22, 752) + '<g transform="translate(22 752)">' + petAccSVG(pet, S.accEq) + '</g>'; }
 function figureSVG(){
   let inner = '';
-  for (const id of ITEM_ORDER) if (S.equipped[id] && isUnlocked(id)) inner += OVERLAYS[id];
+  for (const id of ITEM_ORDER) if (S.equipped[id] && isUnlocked(id)) inner += maryItemSVG(id);
   if (S.pet && isUnlocked(S.pet)) inner += petLayer(S.pet);
   return '<svg viewBox="0 0 585 900" aria-hidden="true">' + inner + '</svg>';
 }
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function calmMotion(root){ if (REDUCED) root.querySelectorAll('svg').forEach(s=>{ try { s.pauseAnimations(); } catch(e){} }); }
 function renderFigure(stageId, h){
   const stage = document.getElementById(stageId);
   $$('.figure', stage).forEach(f=>f.remove());
@@ -504,6 +509,7 @@ function renderFigure(stageId, h){
   fig.append(el('img', {src:'mary.png', alt:'Mary' + describeOutfit()}));
   fig.insertAdjacentHTML('beforeend', figureSVG());
   stage.append(fig);
+  calmMotion(stage);
 }
 function describeOutfit(){
   const on = REWARDS.filter(r=>r.type==='item' && S.equipped[r.id] && isUnlocked(r.id)).map(r=>r.name);
@@ -544,7 +550,7 @@ function renderHome(){
   else {
     const need = (n + 2) - p, span = n === 0 ? 2 : 1;
     pct = Math.round(100 * (span - need) / span);
-    txt.append('Noch ', el('b', {style:'color:var(--mint)', text: plural(need,'Thema','Themen')}), ' (NMG oder Deutsch) bis zur geheimen Belohnung');
+    txt.append('Noch ', el('b', {style:'color:var(--mint)', text: plural(need,'Thema','Themen')}), ' (NMG, Deutsch oder Chemie) bis zur geheimen Belohnung');
   }
   $('#progBar').style.width = pct + '%';
   $('#progBarWrap').setAttribute('aria-valuenow', pct);
@@ -1035,10 +1041,9 @@ function finishPrac(){
 /* ================= Garderobe / Haustier / Landschaft ================= */
 function maryRewardIcon(id){
   const r = REWARDS.find(x=>x.id===id);
-  if (r.type==='pet') return '<svg viewBox="0 0 160 170" width="48" height="48" aria-hidden="true">' + PETS[id].replace('translate(22 752)','translate(10 18)') + '</svg>';
-  const boxes = {necklace:'270 135 60 55', clip:'320 22 46 50', bow:'228 6 58 58', tiara:'262 -16 80 40', bracelet:'368 452 36 30', sparkles:'-20 -20 40 40'};
-  const content = id==='sparkles' ? '<path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#FFD86B"/>' : OVERLAYS[id];
-  return '<svg viewBox="' + boxes[id] + '" width="44" height="44" aria-hidden="true">' + content + '</svg>';
+  if (r.type==='pet') return '<svg viewBox="-20 -18 180 175" width="48" height="48" aria-hidden="true">' + petSVG(id) + '</svg>';
+  const boxes = {necklace:'272 138 54 50', clip:'318 20 50 54', bow:'224 0 66 66', tiara:'262 -18 80 44', bracelet:'368 436 36 40', sparkles:'118 108 44 44'};
+  return '<svg viewBox="' + boxes[id] + '" width="44" height="44" aria-hidden="true">' + maryItemSVG(id) + '</svg>';
 }
 const LOCK = '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#C9B8EE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function lockedItem(sub){ const b = el('button',{class:'item locked', html:LOCK}); b.disabled = true; b.append(el('span',{text:'Geheim'}), el('span',{class:'small muted', text:sub})); return b; }
@@ -1056,9 +1061,10 @@ function renderWardrobe(){
 function renderPets(){
   const box = $('#petBox'); box.textContent='';
   if (S.pet && isUnlocked(S.pet)) {
-    box.innerHTML = '<svg viewBox="-25 -55 190 215" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + '">' + PETS[S.pet].replace('translate(22 752)','translate(0 0)') + petAccSVG(S.pet, S.accEq) + '</svg>';
+    box.innerHTML = '<svg viewBox="-25 -55 190 215" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + '">' + petSVG(S.pet) + petAccSVG(S.pet, S.accEq) + '</svg>';
+    calmMotion(box);
   } else {
-    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG oder Deutsch. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
+    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG, Deutsch oder Chemie. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
   }
   $('#accCount').textContent = '(' + accCount() + ' von ' + ACC.length + ')';
   const g = $('#accGrid'); g.textContent='';
@@ -1102,7 +1108,7 @@ function decodeItem(code){
   const bin = atob(m[1]); const bytes = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
   const o = JSON.parse(new TextDecoder().decode(bytes));
   const c = (s,n=600) => String(s==null?'':s).slice(0, n);
-  const ty = ['nmg','deutsch','voci','mathe'].includes(o.type) ? o.type : 'nmg';
+  const ty = ['nmg','deutsch','chemie','voci','mathe'].includes(o.type) ? o.type : 'nmg';
   const base = {type:ty, title:c(o.title,60) || 'Neues Thema', level:c(o.level,30)};
   if (ty === 'voci') {
     const words = (Array.isArray(o.words)?o.words:[]).filter(w=>w&&w.f&&w.d).slice(0,120).map(w=>({f:c(w.f,120), d:c(w.d,120)}));
@@ -1173,6 +1179,7 @@ const P_FORM = {
   deutsch: {topic:'Thema', topicPh:'z. B. Satzglieder, Kommaregeln', goals:'Lernziele (freiwillig)', goalsPh:'Lernziele aus dem Dossier', hint:'Ein Stichwort reicht – mit Fotos vom Dossier wird es genauer.', photo:'Fotos vom Dossier (freiwillig)', btn:'Thema erstellen'},
   en:      {topic:'Titel', topicPh:'z. B. Unit 4 – Food', goals:'Wörter eintippen (falls kein Foto)', goalsPh:'apple – Apfel\nto eat – essen', hint:'Am besten das Voci fotografieren. Die Wörter werden genau so übernommen, wie sie dort stehen.', photo:'Voci fotografieren', btn:'Voci erstellen'},
   fr:      {topic:'Titel', topicPh:'z. B. Unité 3 – La famille', goals:'Wörter eintippen (falls kein Foto)', goalsPh:'la mère – die Mutter\nle père – der Vater', hint:'Am besten das Voci fotografieren. Die Wörter werden genau so übernommen, wie sie dort stehen.', photo:'Voci fotografieren', btn:'Voci erstellen'},
+  chemie:  {topic:'Thema', topicPh:'z. B. Säuren und Basen, Atombau', goals:'Lernziele (freiwillig)', goalsPh:'Lernziele aus dem Dossier', hint:'Ein Stichwort reicht – mit Fotos vom Dossier wird es genauer.', photo:'Fotos vom Dossier (freiwillig)', btn:'Thema erstellen'},
   mathe:   {topic:'Thema', topicPh:'z. B. Brüche, schriftliches Dividieren', goals:'Hinweise (freiwillig)', goalsPh:'z. B. nur Zahlen bis 1000', hint:'Fotos vom Mathebuch oder Arbeitsblatt: Es entstehen ähnliche Rechnungen zum Üben.', photo:'Fotos vom Mathestoff', btn:'Rechnungen erstellen'}
 };
 function renderParents(){
@@ -1242,7 +1249,7 @@ Antworte NUR mit JSON: {"title":"kurzer Titel","tasks":[{"q":"Aufgabe","a":"Zahl
     if (tasks.length < 3) throw {code:'empty'};
     return {type:'mathe', title:String(r.title||topic||'Mathe').slice(0,60), level:lvl, tasks};
   }
-  const fach = subject === 'deutsch' ? 'Deutsch' : 'NMG (Natur, Mensch, Gesellschaft)';
+  const fach = subject === 'deutsch' ? 'Deutsch' : subject === 'chemie' ? 'Chemie (im Lehrplan 21 Teil von «Natur und Technik»)' : 'NMG (Natur, Mensch, Gesellschaft)';
   const prompt =
 `Du bist eine erfahrene Lehrperson in der Schweiz und bereitest Lernmaterial für ein Kind vor. Schulfach ${fach}, Lehrplan 21, Stufe: ${lvl}.
 ${topic ? 'Thema: ' + topic : ''}
