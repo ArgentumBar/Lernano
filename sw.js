@@ -1,5 +1,5 @@
 // Lernano – Offline-Speicher. Bei jeder neuen Version die Nummer erhöhen.
-const CACHE = 'lernano-v2';
+const CACHE = 'lernano-v3';
 const ASSETS = ['./', 'index.html', 'art.js', 'scene.js', 'topics.js', 'mary.png', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 

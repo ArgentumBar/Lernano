@@ -118,6 +118,8 @@ nav.tabs button[aria-current="page"]{color:var(--pinkT);font-weight:800}
 
 .t4{background:#B79CFF}.t5{background:#FFB36B}
 .t7{background:#6FD3FF}
+.t8{background:#A8E06C}
+.t9{background:#FF8A80}
 .t6{background:var(--card);color:#fff;border:2px dashed var(--pinkT)!important}
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .subjects .tile{min-height:76px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
@@ -190,6 +192,8 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
       <button class="tile t4" data-subject="fr"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M12 3 7 21M12 3l5 18"/><path d="M8.5 15h7M10 10h4"/></svg><span><b>Französisch</b><span class="tcount" data-count="fr"></span></span></button>
       <button class="tile t5" data-subject="mathe"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span><b>Mathe</b><span class="tcount" data-count="mathe"></span></span></button>
       <button class="tile t7" data-subject="chemie"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/><circle cx="10" cy="18" r="0.8" fill="currentColor"/><circle cx="14" cy="17" r="0.8" fill="currentColor"/></svg><span><b>Chemie</b><span class="tcount" data-count="chemie"></span></span></button>
+      <button class="tile t8" data-subject="mi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9 8-2 2 2 2M15 8l2 2-2 2"/></svg><span><b>M&amp;I</b><span class="tcount" data-count="mi"></span></span></button>
+      <button class="tile t9" data-subject="kantone"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/></svg><span><b>Kantone</b><span class="tcount" data-count="kantone"></span></span></button>
       <button class="tile t6" data-go="add"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span><b>Neu</b><span>Code ein&shy;fügen</span></span></button>
     </div>
     <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
@@ -359,7 +363,7 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
   <!-- GARDEROBE -->
   <section class="screen" id="s-wardrobe" aria-labelledby="h-wardrobe">
     <h1 id="h-wardrobe" style="font-size:34px;font-weight:800">Garderobe</h1>
-    <div class="hintpill">Belohnungen aus NMG, Deutsch und Chemie: Jedes geschaffte Thema bringt Mary etwas Neues.</div>
+    <div class="hintpill">Belohnungen aus NMG, Deutsch, Chemie, M&I und Kantone: Jedes geschaffte Thema bringt Mary etwas Neues.</div>
     <div class="card" style="border-radius:32px"><div class="stage" id="wardStage" style="height:280px"><div class="glow"></div></div></div>
     <div class="grid2" id="itemGrid"></div>
   </section>
@@ -414,7 +418,9 @@ const SUBJECTS = {
   en:      {name:'Englisch',    kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
   fr:      {name:'Französisch', kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
   mathe:   {name:'Mathe',       kind:'mathe', hint:'Jede richtige Rechnung gibt deinem Haustier ein Accessoire.'},
-  chemie:  {name:'Chemie',      kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'}
+  chemie:  {name:'Chemie',      kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
+  mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
+  kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
@@ -438,7 +444,7 @@ const REDO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 const SPEAKER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 function typeOf(t){ return t.type || 'nmg'; }
-function subjectOf(t){ const ty = typeOf(t); return ty === 'voci' ? (t.lang === 'fr' ? 'fr' : 'en') : ty; }
+function subjectOf(t){ const ty = typeOf(t); return ty === 'voci' ? (t.lang === 'fr' ? 'fr' : 'en') : ty === 'pairs' ? (t.subject || 'kantone') : ty; }
 function allItems(){ return BUILTIN_TOPICS.concat(S.topics || []); }
 function itemById(id){ return allItems().find(t=>t.id===id); }
 function itemsOf(subj){ return allItems().filter(t=>subjectOf(t)===subj); }
@@ -550,11 +556,11 @@ function renderHome(){
   else {
     const need = (n + 2) - p, span = n === 0 ? 2 : 1;
     pct = Math.round(100 * (span - need) / span);
-    txt.append('Noch ', el('b', {style:'color:var(--mint)', text: plural(need,'Thema','Themen')}), ' (NMG, Deutsch oder Chemie) bis zur geheimen Belohnung');
+    txt.append('Noch ', el('b', {style:'color:var(--mint)', text: plural(need,'Thema','Themen')}), ' (z. B. NMG, Chemie, M&I, Kantone) bis zur geheimen Belohnung');
   }
   $('#progBar').style.width = pct + '%';
   $('#progBarWrap').setAttribute('aria-valuenow', pct);
-  $$('[data-count]').forEach(c=>{ const k = c.dataset.count; const n = itemsOf(k).length; c.textContent = SUBJECTS[k].kind==='voci' ? plural(n,'Voci','Vocis') : SUBJECTS[k].kind==='mathe' ? plural(n,'Serie','Serien') : plural(n,'Thema','Themen'); });
+  $$('[data-count]').forEach(c=>{ const k = c.dataset.count; const n = itemsOf(k).length; c.textContent = SUBJECTS[k].kind==='voci' ? plural(n,'Voci','Vocis') : SUBJECTS[k].kind==='mathe' ? plural(n,'Serie','Serien') : SUBJECTS[k].kind==='pairs' ? plural(n,'Liste','Listen') : plural(n,'Thema','Themen'); });
 }
 
 /* ================= Fach-Seite ================= */
@@ -579,6 +585,13 @@ function subjectCard(t){
     const v = S.voci[t.id] || {}; const done = [1,2,3].filter(k=>v['s'+k]).length;
     card.append(head(lvl + plural(t.words.length,'Wort','Wörter'), done===3 ? el('span',{class:'badge ok', text:'Geschafft'}) : grey('Schritt ' + Math.min(3, done+1) + '/3')),
       btn('Üben', 'btn-pink', ()=>openVoci(t.id)));
+  } else if (ty === 'pairs') {
+    const n = t.pairs.length, parts = partsDone(t, n), nP = parts.length, k = nextPart(t, n), ok = parts.filter(Boolean).length;
+    const done = S.passed.includes(t.id), going = hasProgress(t.id + '#p' + k);
+    card.append(head(lvl + plural(n,'Frage','Fragen') + ' · ' + nP + ' Teile', done ? el('span',{class:'badge ok', text:'Geschafft'}) : grey(ok + '/' + nP + ' Teile')),
+      el('div',{class:'grid2'},
+        btn('Lernliste', 'btn-ghost', ()=>openRead(t.id)),
+        btn(going ? 'Weiter (Teil ' + (k+1) + ')' : (done ? 'Abfragen' : 'Teil ' + (k+1)), 'btn-pink', ()=>startPairs(t))));
   } else if (ty === 'mathe') {
     const parts = partsDone(t, t.tasks.length), nP = parts.length, k = nextPart(t, t.tasks.length), ok = parts.filter(Boolean).length;
     const going = hasProgress(t.id + '#m' + k);
@@ -598,11 +611,17 @@ function subjectCard(t){
 
 /* ================= Teile & Zwischenstand ================= */
 const PART_PASS = 0.75;
-function partRanges(n){ if (n < 6) return [[0,n]]; const h = Math.ceil(n/2); return [[0,h],[h,n]]; }
+function partRanges(n, size){
+  if (size) { const k = Math.ceil(n/size), sz = Math.ceil(n/k), out = []; for (let a=0; a<n; a+=sz) out.push([a, Math.min(n, a+sz)]); return out; }
+  if (n < 6) return [[0,n]]; const h = Math.ceil(n/2); return [[0,h],[h,n]];
+}
+const PAIR_SIZE = 9;
+function rangesOf(t){ const ty = typeOf(t); return ty === 'pairs' ? partRanges(t.pairs.length, PAIR_SIZE) : partRanges(ty === 'mathe' ? t.tasks.length : t.questions.length); }
 function partsDone(t, n){
   const d = S.parts[t.id] || [];
-  if (typeOf(t) !== 'mathe' && S.passed.includes(t.id)) return partRanges(n).map(()=>true);
-  return partRanges(n).map((_,k)=>!!d[k]);
+  const R = typeOf(t) === 'pairs' ? partRanges(n, PAIR_SIZE) : partRanges(n);
+  if (typeOf(t) !== 'mathe' && S.passed.includes(t.id)) return R.map(()=>true);
+  return R.map((_,k)=>!!d[k]);
 }
 function nextPart(t, n){ const d = partsDone(t, n); const i = d.indexOf(false); return i < 0 ? 0 : i; }
 function hasProgress(key){ const p = S.progress[key]; return !!(p && Array.isArray(p.queue) && p.queue.length); }
@@ -617,9 +636,10 @@ function showResume(sel, show, onRestart){
 function openRead(id){
   const t = itemById(id); if (!t) return; curItemId = id; curSubject = subjectOf(t);
   renderSummary($('#readBox'), t.title, t.summary);
+  $('#readQuiz').textContent = typeOf(t) === 'pairs' ? 'Abfrage starten' : 'Quiz starten';
   go('read');
 }
-$('#readQuiz').addEventListener('click', ()=>{ const t = itemById(curItemId); if (t) startQuiz(t); });
+$('#readQuiz').addEventListener('click', ()=>{ const t = itemById(curItemId); if (!t) return; if (typeOf(t) === 'pairs') startPairs(t); else startQuiz(t); });
 function renderSummary(box, title, sum){
   box.textContent='';
   box.append(el('h2',{style:'font-size:26px;font-weight:800', text:String(title||'Zusammenfassung')}));
@@ -907,10 +927,26 @@ function startMath(t, part, fresh){
   resumeSess(()=>startMath(t, part, true), fresh, !!fresh);
   go('prac'); nextPrac();
 }
+function startPairs(t, part, fresh){
+  curItemId = t.id; curSubject = subjectOf(t);
+  const ranges = partRanges(t.pairs.length, PAIR_SIZE);
+  if (part == null) part = nextPart(t, t.pairs.length);
+  const [a, b] = ranges[part];
+  sess = newSession('pairs', t, t.pairs.slice(a, b), 0, t.id + '#p' + part, part, ranges.length);
+  resumeSess(()=>startPairs(t, part, true), fresh, true);
+  go('prac'); nextPrac();
+}
+function normPlace(s){
+  return deaccent(String(s||'').toLowerCase().replace(/ß/g,'ss')).replace(/\bsankt\b/g,'st').replace(/[^a-z0-9]/g,'');
+}
+function checkPlace(ans, a, alts){
+  const x = normPlace(ans); if (!x) return false;
+  return [a].concat(alts||[]).some(c=>{ const y = normPlace(c); const tol = y.length >= 9 ? 2 : y.length >= 5 ? 1 : 0; return x === y || lev(x, y) <= tol; });
+}
 function pracHeader(){
   const n = sess.list.length, solvedN = sess.solved.filter(Boolean).length;
   $('#pTitleH').textContent = sess.kind === 'voci' ? 'Schritt ' + sess.step + ': ' + STEP_INFO[sess.step].name : sess.item.title + (sess.nParts > 1 ? ' · Teil ' + (sess.part+1) : '');
-  $('#pCount').textContent = (sess.kind==='voci' ? 'Wort ' : 'Rechnung ') + Math.min(n, solvedN+1) + ' von ' + n;
+  $('#pCount').textContent = (sess.kind==='voci' ? 'Wort ' : sess.kind==='pairs' ? 'Frage ' : 'Rechnung ') + Math.min(n, solvedN+1) + ' von ' + n;
   $('#pBar').style.width = Math.round(100*solvedN/n) + '%';
 }
 function nextPrac(){
@@ -922,6 +958,15 @@ function nextPrac(){
   const card = $('#pCard'); card.textContent='';
   const item = sess.list[sess.cur];
   if (sess.kind === 'math') return renderMathCard(card, item);
+  if (sess.kind === 'pairs') {
+    const inp = el('input',{type:'text', id:'pIn', autocomplete:'off', autocorrect:'off', spellcheck:'false', autocapitalize:'words'});
+    card.append(el('div',{style:"font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.25", text:item.q}),
+      el('label',{class:'lbl', for:'pIn', text:'Deine Antwort'}), inp,
+      el('button',{class:'btn btn-pink', text:'Prüfen', onclick:()=>checkPrac()}));
+    inp.addEventListener('keydown', e=>{ if (e.key === 'Enter') checkPrac(); });
+    setTimeout(()=>inp.focus(), 50);
+    return;
+  }
   const lang = sess.item.lang, w = item;
   const listenRow = () => tts.ok ? el('div',{class:'row', style:'flex-wrap:wrap'},
       el('button',{class:'speak', html:SPEAKER + 'Anhören', onclick:()=>tts.say(w.f, lang)}),
@@ -969,6 +1014,10 @@ function checkPrac(){
   const inp = $('#pIn'); const ans = inp ? inp.value : '';
   if (!ans.trim()) { inp && inp.focus(); return; }
   const item = sess.list[sess.cur];
+  if (sess.kind === 'pairs') {
+    const ok = checkPlace(ans, item.a, item.alt);
+    return ratePrac(ok, ok ? (normPlace(ans) === normPlace(item.a) ? null : {extra:'Genau geschrieben: ' + item.a}) : {lines:['Du hast geschrieben: ' + ans.trim(), 'Richtig ist: ' + item.a, 'Diese Frage kommt gleich nochmal.']});
+  }
   if (sess.kind === 'math') {
     const ok = checkNumber(ans, item.a);
     return ratePrac(ok, ok ? null : {lines:['Richtig ist: ' + item.a, item.s ? 'So geht\'s: ' + item.s : null, 'Diese Rechnung kommt gleich nochmal.']});
@@ -1002,13 +1051,13 @@ function ratePrac(right, info){
     if (sess.attempts[i] === 1) sess.firstRight++;
     sess.solved[i] = true;
     fb.append(fbCard(true, praise(), [info && info.extra]));
-    const r = sess.kind === 'math' ? awardAcc() : awardLand();
+    const r = sess.kind === 'math' ? awardAcc() : sess.kind === 'voci' ? awardLand() : null;
     if (r) { sess.gained.push(r); fb.append(toast(r)); }
     save();
   } else {
     sess.queue.splice(Math.min(sess.queue.length, 2), 0, i);
     const lines = (info && info.lines) || ['Kein Problem – das Wort kommt gleich nochmal.'];
-    fb.append(fbCard(false, sess.step === 1 ? 'Kein Problem!' : 'Noch nicht ganz', lines));
+    fb.append(fbCard(false, sess.kind === 'voci' && sess.step === 1 ? 'Kein Problem!' : 'Noch nicht ganz', lines));
   }
   sess.rated = true; persistSess(); $('#pResume').hidden = true;
   $('#pNext').hidden = false; $('#pNext').focus();
@@ -1017,6 +1066,28 @@ $('#pNext').addEventListener('click', nextPrac);
 function finishPrac(){
   clearProgress(sess.key);
   const n = sess.list.length, score = sess.firstRight / n, t = sess.item, step = sess.step, part = sess.part;
+  if (sess.kind === 'pairs') {
+    const partOk = score >= PART_PASS, nP = sess.nParts;
+    if (partOk) { const d = (S.parts[t.id] || []).slice(); d[part] = true; S.parts[t.id] = d; }
+    S.best[t.id] = Math.max(S.best[t.id] || 0, score);
+    const allDone = partsDone(t, t.pairs.length).every(Boolean);
+    const before = unlockedCount(), firstTime = allDone && partOk && !S.passed.includes(t.id);
+    if (firstTime) S.passed.push(t.id);
+    const rewards = [];
+    if (unlockedCount() > before) {
+      const r = REWARDS[unlockedCount()-1];
+      if (r.type === 'item') S.equipped[r.id] = true; else S.pet = r.id;
+      rewards.push({html:maryRewardIcon(r.id), label:'Gewonnen!', name:r.name + ' für Mary'});
+    }
+    save();
+    const other = partsDone(t, t.pairs.length).indexOf(false);
+    const back = {label:'Zurück zu ' + SUBJECTS[curSubject].name, cls:'btn-mint', fn:()=>go('subject')};
+    if (!partOk) return showResult({title:'Fast geschafft!', score, text:'Du brauchst mindestens ' + Math.ceil(n*PART_PASS) + ' von ' + n + ' beim ersten Versuch. Schau dir die Lernliste nochmal an und versuch es noch einmal!', rewards,
+      buttons:[{label:'Nochmal', cls:'btn-pink', fn:()=>startPairs(t, part, true)}, {label:'Lernliste ansehen', cls:'btn-ghost', fn:()=>openRead(t.id)}, back]});
+    if (other >= 0) return showResult({title:'Teil ' + (part+1) + ' geschafft!', score, text:'Jetzt noch ' + (nP - partsDone(t, t.pairs.length).filter(Boolean).length === 1 ? 'Teil ' + (other+1) : 'die anderen Teile') + ', dann ist «' + t.title + '» geschafft.', rewards,
+      buttons:[{label:'Weiter mit Teil ' + (other+1), cls:'btn-pink', fn:()=>startPairs(t, other)}, back]});
+    return showResult({title:'Liste geschafft!', score, text: firstTime ? 'Du kennst jetzt «' + t.title + '». Super!' : 'Super wiederholt! Neue Belohnungen gibt es für neue Themen.', rewards, buttons:[back]});
+  }
   if (sess.kind === 'voci') {
     S.voci[t.id] = Object.assign({}, S.voci[t.id], {['s'+step]: true});
     save();
@@ -1064,7 +1135,7 @@ function renderPets(){
     box.innerHTML = '<svg viewBox="-25 -55 190 215" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + '">' + petSVG(S.pet) + petAccSVG(S.pet, S.accEq) + '</svg>';
     calmMotion(box);
   } else {
-    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG, Deutsch oder Chemie. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
+    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG, Deutsch, Chemie, M&I oder Kantone. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
   }
   $('#accCount').textContent = '(' + accCount() + ' von ' + ACC.length + ')';
   const g = $('#accGrid'); g.textContent='';
@@ -1096,6 +1167,7 @@ function renderLand(){
 function encodeItem(t){
   const ty = typeOf(t), o = {type:ty, title:t.title, level:t.level};
   if (ty === 'voci') { o.lang = t.lang; o.words = t.words; }
+  else if (ty === 'pairs') { o.subject = t.subject; o.summary = t.summary; o.pairs = t.pairs; }
   else if (ty === 'mathe') o.tasks = t.tasks;
   else { o.summary = t.summary; o.questions = t.questions; }
   const bytes = new TextEncoder().encode(JSON.stringify(o));
@@ -1108,12 +1180,18 @@ function decodeItem(code){
   const bin = atob(m[1]); const bytes = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
   const o = JSON.parse(new TextDecoder().decode(bytes));
   const c = (s,n=600) => String(s==null?'':s).slice(0, n);
-  const ty = ['nmg','deutsch','chemie','voci','mathe'].includes(o.type) ? o.type : 'nmg';
+  const ty = ['nmg','deutsch','chemie','mi','voci','mathe','pairs'].includes(o.type) ? o.type : 'nmg';
   const base = {type:ty, title:c(o.title,60) || 'Neues Thema', level:c(o.level,30)};
   if (ty === 'voci') {
     const words = (Array.isArray(o.words)?o.words:[]).filter(w=>w&&w.f&&w.d).slice(0,120).map(w=>({f:c(w.f,120), d:c(w.d,120)}));
     if (words.length < 2) throw new Error('zu wenig');
     return {...base, lang: o.lang==='fr'?'fr':'en', words};
+  }
+  if (ty === 'pairs') {
+    const pairs = (Array.isArray(o.pairs)?o.pairs:[]).filter(x=>x&&x.q&&x.a).slice(0,80).map(x=>({q:c(x.q), a:c(x.a,80), alt:(Array.isArray(x.alt)?x.alt:[]).slice(0,5).map(y=>c(y,80))}));
+    if (pairs.length < 3) throw new Error('zu wenig');
+    const sections = (o.summary && Array.isArray(o.summary.sections) ? o.summary.sections : []).slice(0,10).map(s=>({heading:c(s.heading), points:(Array.isArray(s.points)?s.points:[]).slice(0,40).map(x=>c(x))}));
+    return {...base, subject: SUBJECTS[o.subject] ? o.subject : 'kantone', summary:{sections, lernziele:[]}, pairs};
   }
   if (ty === 'mathe') {
     const tasks = (Array.isArray(o.tasks)?o.tasks:[]).filter(x=>x&&x.q&&x.a!=null).slice(0,40).map(x=>({q:c(x.q), a:c(x.a,40), s:c(x.s)}));
@@ -1126,7 +1204,7 @@ function decodeItem(code){
   const lernziele = (o.summary && Array.isArray(o.summary.lernziele) ? o.summary.lernziele : []).slice(0,10).map(x=>c(x));
   return {...base, summary:{sections, lernziele}, questions};
 }
-function sigOf(t){ return typeOf(t) + '|' + t.title + '|' + JSON.stringify(t.questions || t.words || t.tasks).slice(0,400); }
+function sigOf(t){ return typeOf(t) + '|' + t.title + '|' + JSON.stringify(t.questions || t.words || t.tasks || t.pairs).slice(0,400); }
 function addItem(t){
   const sig = sigOf(t);
   const dup = (S.topics||[]).find(x=>x.sig===sig);
@@ -1179,12 +1257,13 @@ const P_FORM = {
   deutsch: {topic:'Thema', topicPh:'z. B. Satzglieder, Kommaregeln', goals:'Lernziele (freiwillig)', goalsPh:'Lernziele aus dem Dossier', hint:'Ein Stichwort reicht – mit Fotos vom Dossier wird es genauer.', photo:'Fotos vom Dossier (freiwillig)', btn:'Thema erstellen'},
   en:      {topic:'Titel', topicPh:'z. B. Unit 4 – Food', goals:'Wörter eintippen (falls kein Foto)', goalsPh:'apple – Apfel\nto eat – essen', hint:'Am besten das Voci fotografieren. Die Wörter werden genau so übernommen, wie sie dort stehen.', photo:'Voci fotografieren', btn:'Voci erstellen'},
   fr:      {topic:'Titel', topicPh:'z. B. Unité 3 – La famille', goals:'Wörter eintippen (falls kein Foto)', goalsPh:'la mère – die Mutter\nle père – der Vater', hint:'Am besten das Voci fotografieren. Die Wörter werden genau so übernommen, wie sie dort stehen.', photo:'Voci fotografieren', btn:'Voci erstellen'},
+  mi:      {topic:'Thema', topicPh:'z. B. Scratch, Datenschutz, Internet', goals:'Lernziele (freiwillig)', goalsPh:'Lernziele aus dem Dossier', hint:'Ein Stichwort reicht – mit Fotos vom Dossier wird es genauer.', photo:'Fotos vom Dossier (freiwillig)', btn:'Thema erstellen'},
   chemie:  {topic:'Thema', topicPh:'z. B. Säuren und Basen, Atombau', goals:'Lernziele (freiwillig)', goalsPh:'Lernziele aus dem Dossier', hint:'Ein Stichwort reicht – mit Fotos vom Dossier wird es genauer.', photo:'Fotos vom Dossier (freiwillig)', btn:'Thema erstellen'},
   mathe:   {topic:'Thema', topicPh:'z. B. Brüche, schriftliches Dividieren', goals:'Hinweise (freiwillig)', goalsPh:'z. B. nur Zahlen bis 1000', hint:'Fotos vom Mathebuch oder Arbeitsblatt: Es entstehen ähnliche Rechnungen zum Üben.', photo:'Fotos vom Mathestoff', btn:'Rechnungen erstellen'}
 };
 function renderParents(){
   const sc = $('#subjChips'); sc.textContent='';
-  Object.entries(SUBJECTS).forEach(([k,v])=>sc.append(el('button',{class:'chip','aria-pressed':String(S.pSubject===k), text:v.name, onclick:()=>{ S.pSubject=k; save(); renderParents(); }})));
+  Object.entries(SUBJECTS).filter(([k,v])=>v.kind !== 'pairs').forEach(([k,v])=>sc.append(el('button',{class:'chip','aria-pressed':String(S.pSubject===k), text:v.name, onclick:()=>{ S.pSubject=k; save(); renderParents(); }})));
   const lc = $('#levelChips'); lc.textContent='';
   LEVELS.forEach(([k,n])=>lc.append(el('button',{class:'chip','aria-pressed':String(S.level===k), text:n, onclick:()=>{ S.level=k; save(); renderParents(); }})));
   const f = P_FORM[S.pSubject] || P_FORM.nmg;
@@ -1249,7 +1328,7 @@ Antworte NUR mit JSON: {"title":"kurzer Titel","tasks":[{"q":"Aufgabe","a":"Zahl
     if (tasks.length < 3) throw {code:'empty'};
     return {type:'mathe', title:String(r.title||topic||'Mathe').slice(0,60), level:lvl, tasks};
   }
-  const fach = subject === 'deutsch' ? 'Deutsch' : subject === 'chemie' ? 'Chemie (im Lehrplan 21 Teil von «Natur und Technik»)' : 'NMG (Natur, Mensch, Gesellschaft)';
+  const fach = subject === 'deutsch' ? 'Deutsch' : subject === 'mi' ? 'Medien und Informatik (M&I)' : subject === 'chemie' ? 'Chemie (im Lehrplan 21 Teil von «Natur und Technik»)' : 'NMG (Natur, Mensch, Gesellschaft)';
   const prompt =
 `Du bist eine erfahrene Lehrperson in der Schweiz und bereitest Lernmaterial für ein Kind vor. Schulfach ${fach}, Lehrplan 21, Stufe: ${lvl}.
 ${topic ? 'Thema: ' + topic : ''}

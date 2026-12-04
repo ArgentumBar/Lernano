@@ -307,3 +307,605 @@ BUILTIN_TOPICS.push(
   ]
 }
 );
+
+// M&I (Medien und Informatik) und Kantone
+BUILTIN_TOPICS.push(...[
+ {
+  "id": "mi-medien",
+  "type": "mi",
+  "title": "Medien: sicher und clever unterwegs",
+  "level": "6. Klasse",
+  "summary": {
+   "sections": [
+    {
+     "heading": "Was sind Medien?",
+     "points": [
+      "Medien sind Mittel, mit denen man Informationen weitergibt: Zeitung, Radio, Fernsehen, Bücher, Internet, Apps und Social Media.",
+      "Medien informieren, unterhalten – und wollen oft auch etwas verkaufen."
+     ]
+    },
+    {
+     "heading": "Persönliche Daten schützen",
+     "points": [
+      "Persönliche Daten zeigen, wer du bist: Name, Adresse, Telefonnummer, Geburtsdatum, Schule, Fotos von dir.",
+      "Teile sie nicht öffentlich und nicht mit Fremden.",
+      "Ein sicheres Passwort ist lang (mindestens 12 Zeichen), mischt Gross- und Kleinbuchstaben, Zahlen und Sonderzeichen und ist für jedes Konto anders. Du gibst es niemandem weiter."
+     ]
+    },
+    {
+     "heading": "Bilder und Urheberrecht",
+     "points": [
+      "Recht am eigenen Bild: Fotos oder Videos von anderen darfst du nur mit ihrer Erlaubnis veröffentlichen.",
+      "Urheberrecht: Bilder, Musik, Texte und Videos gehören der Person, die sie gemacht hat. Du darfst sie nicht einfach kopieren und als deine ausgeben."
+     ]
+    },
+    {
+     "heading": "Informationen prüfen",
+     "points": [
+      "Nicht alles im Internet stimmt (Falschmeldungen, «Fake News»).",
+      "Prüfe: Wer hat es geschrieben? Wann? Steht es auch in anderen, vertrauenswürdigen Quellen?",
+      "Werbung erkennst du an Hinweisen wie «Werbung», «Anzeige» oder «gesponsert». Auch Influencer werden oft für Produkte bezahlt."
+     ]
+    },
+    {
+     "heading": "Cybermobbing",
+     "points": [
+      "Cybermobbing heisst: Jemand wird über Handy oder Internet wiederholt beleidigt, blossgestellt oder ausgeschlossen.",
+      "Was hilft: nicht mitmachen, Screenshots machen, blockieren und melden, einer erwachsenen Vertrauensperson Bescheid sagen.",
+      "In der Schweiz hilft auch die Nummer 147 (Pro Juventute) – kostenlos, rund um die Uhr."
+     ]
+    }
+   ],
+   "lernziele": [
+    "Ich kann meine persönlichen Daten schützen und ein sicheres Passwort erstellen.",
+    "Ich kann prüfen, ob eine Information stimmt, und Werbung erkennen.",
+    "Ich weiss, was ich bei Cybermobbing tun kann."
+   ]
+  },
+  "questions": [
+   {
+    "q": "Was sind persönliche Daten? Nenne drei Beispiele.",
+    "a": "Angaben, die zeigen, wer du bist – z. B. Name, Adresse, Telefonnummer, Geburtsdatum oder Fotos von dir."
+   },
+   {
+    "q": "Woran erkennst du ein sicheres Passwort?",
+    "a": "Es ist lang (mindestens 12 Zeichen), mischt Gross- und Kleinbuchstaben, Zahlen und Sonderzeichen und ist für jedes Konto anders."
+   },
+   {
+    "q": "Darfst du ein Foto deiner Freundin einfach online stellen? Warum?",
+    "a": "Nein. Jede Person hat das Recht am eigenen Bild – du musst sie vorher fragen."
+   },
+   {
+    "q": "Wie kannst du prüfen, ob eine Nachricht im Internet stimmt?",
+    "a": "Schauen, wer sie geschrieben hat und wann, und in anderen, vertrauenswürdigen Quellen nachprüfen."
+   },
+   {
+    "q": "Was ist Cybermobbing?",
+    "a": "Wenn jemand über Handy oder Internet wiederholt beleidigt, blossgestellt oder ausgeschlossen wird."
+   },
+   {
+    "q": "Was tust du, wenn jemand online gemobbt wird?",
+    "a": "Nicht mitmachen, Screenshots machen, blockieren und melden und einer erwachsenen Vertrauensperson Bescheid sagen (oder 147 anrufen)."
+   },
+   {
+    "q": "Woran erkennst du Werbung auf Social Media?",
+    "a": "An Hinweisen wie «Werbung», «Anzeige» oder «gesponsert». Auch Influencer zeigen oft bezahlte Produkte."
+   },
+   {
+    "q": "Was bedeutet Urheberrecht?",
+    "a": "Bilder, Musik, Texte und Videos gehören der Person, die sie gemacht hat. Man darf sie nicht einfach kopieren und als eigene veröffentlichen."
+   }
+  ]
+ },
+ {
+  "id": "mi-informatik",
+  "type": "mi",
+  "title": "Informatik: Daten, Algorithmen, Programmieren",
+  "level": "6. Klasse",
+  "summary": {
+   "sections": [
+    {
+     "heading": "Daten und Codes",
+     "points": [
+      "Computer arbeiten nur mit zwei Zeichen: 0 und 1. Das nennt man Binärsystem.",
+      "Ein Bit ist eine 0 oder eine 1. 8 Bit sind 1 Byte. Dann folgen Kilobyte, Megabyte, Gigabyte.",
+      "Binärzahlen: Die Stellen sind von rechts 1, 2, 4, 8, 16 … wert. 101 heisst also 4 + 0 + 1 = 5.",
+      "Bilder bestehen aus vielen kleinen Punkten, den Pixeln. Auch Buchstaben werden als Zahlen gespeichert."
+     ]
+    },
+    {
+     "heading": "Algorithmen",
+     "points": [
+      "Ein Algorithmus ist eine genaue Schritt-für-Schritt-Anleitung, um eine Aufgabe zu lösen – wie ein Rezept oder eine Wegbeschreibung.",
+      "Die Schritte müssen eindeutig sein und in der richtigen Reihenfolge stehen."
+     ]
+    },
+    {
+     "heading": "Programmieren",
+     "points": [
+      "Ein Programm ist ein Algorithmus, den ein Computer ausführen kann, z. B. in Scratch.",
+      "Sequenz: Befehle laufen der Reihe nach ab.",
+      "Schleife (Wiederholung): Befehle werden mehrmals wiederholt.",
+      "Bedingung (wenn – dann): Ein Befehl läuft nur, wenn etwas zutrifft.",
+      "Ein Fehler im Programm heisst «Bug», ihn suchen und beheben heisst «Debuggen»."
+     ]
+    },
+    {
+     "heading": "So arbeitet ein Computer",
+     "points": [
+      "Hardware sind die Teile, die man anfassen kann (Bildschirm, Tastatur, Prozessor). Software sind die Programme und Apps.",
+      "EVA-Prinzip: Eingabe (z. B. Tastatur), Verarbeitung (Prozessor), Ausgabe (z. B. Bildschirm).",
+      "Das Internet ist ein riesiges Netz aus vielen verbundenen Computern."
+     ]
+    }
+   ],
+   "lernziele": [
+    "Ich kann erklären, wie ein Computer Daten mit 0 und 1 speichert.",
+    "Ich kann erklären, was ein Algorithmus ist.",
+    "Ich kenne Sequenz, Schleife und Bedingung beim Programmieren."
+   ]
+  },
+  "questions": [
+   {
+    "q": "Mit welchen zwei Zeichen arbeitet ein Computer?",
+    "a": "Mit 0 und 1 (Binärsystem)."
+   },
+   {
+    "q": "Wie viele Bit sind ein Byte?",
+    "a": "8 Bit."
+   },
+   {
+    "q": "Welche Zahl ist die Binärzahl 101?",
+    "a": "5 (4 + 0 + 1)."
+   },
+   {
+    "q": "Was ist ein Algorithmus?",
+    "a": "Eine genaue Schritt-für-Schritt-Anleitung, um eine Aufgabe zu lösen."
+   },
+   {
+    "q": "Was ist eine Schleife beim Programmieren?",
+    "a": "Ein Befehl, der andere Befehle mehrmals wiederholt."
+   },
+   {
+    "q": "Was macht eine Bedingung (wenn – dann) in einem Programm?",
+    "a": "Das Programm prüft etwas und führt einen Befehl nur aus, wenn die Bedingung zutrifft."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen Hardware und Software?",
+    "a": "Hardware sind die Geräteteile, die man anfassen kann. Software sind die Programme und Apps."
+   },
+   {
+    "q": "Wofür steht EVA beim Computer?",
+    "a": "Eingabe, Verarbeitung, Ausgabe – z. B. Tastatur, Prozessor, Bildschirm."
+   }
+  ]
+ },
+ {
+  "id": "ch-hauptorte",
+  "type": "pairs",
+  "subject": "kantone",
+  "title": "Kantone und ihre Hauptorte",
+  "level": "5./6. Klasse",
+  "summary": {
+   "sections": [
+    {
+     "heading": "Gut zu wissen",
+     "points": [
+      "Die Schweiz hat 26 Kantone.",
+      "Die Hauptstadt eines Kantons heisst offiziell «Hauptort». Dort sitzen die Kantonsregierung und das Kantonsparlament.",
+      "Bei vielen Kantonen heisst der Hauptort gleich wie der Kanton, z. B. Zürich, Bern oder Luzern.",
+      "Die Abfrage hat 3 Teile – genau wie die Listen hier unten."
+     ]
+    },
+    {
+     "heading": "Teil 1",
+     "points": [
+      "Zürich (ZH) – Zürich",
+      "Bern (BE) – Bern",
+      "Luzern (LU) – Luzern",
+      "Uri (UR) – Altdorf",
+      "Schwyz (SZ) – Schwyz",
+      "Obwalden (OW) – Sarnen",
+      "Nidwalden (NW) – Stans",
+      "Glarus (GL) – Glarus",
+      "Zug (ZG) – Zug"
+     ]
+    },
+    {
+     "heading": "Teil 2",
+     "points": [
+      "Freiburg (FR) – Freiburg (franz. Fribourg)",
+      "Solothurn (SO) – Solothurn",
+      "Basel-Stadt (BS) – Basel",
+      "Basel-Landschaft (BL) – Liestal",
+      "Schaffhausen (SH) – Schaffhausen",
+      "Appenzell Ausserrhoden (AR) – Herisau – Gerichte in Trogen",
+      "Appenzell Innerrhoden (AI) – Appenzell",
+      "St. Gallen (SG) – St. Gallen",
+      "Graubünden (GR) – Chur"
+     ]
+    },
+    {
+     "heading": "Teil 3",
+     "points": [
+      "Aargau (AG) – Aarau",
+      "Thurgau (TG) – Frauenfeld",
+      "Tessin (TI) – Bellinzona",
+      "Waadt (VD) – Lausanne",
+      "Wallis (VS) – Sitten (franz. Sion)",
+      "Neuenburg (NE) – Neuenburg (franz. Neuchâtel)",
+      "Genf (GE) – Genf (franz. Genève)",
+      "Jura (JU) – Delsberg (franz. Delémont)"
+     ]
+    }
+   ],
+   "lernziele": [
+    "Ich kenne alle 26 Kantone und ihre Hauptorte."
+   ]
+  },
+  "pairs": [
+   {
+    "q": "Hauptort des Kantons Zürich?",
+    "a": "Zürich",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Bern?",
+    "a": "Bern",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Luzern?",
+    "a": "Luzern",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Uri?",
+    "a": "Altdorf",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Schwyz?",
+    "a": "Schwyz",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Obwalden?",
+    "a": "Sarnen",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Nidwalden?",
+    "a": "Stans",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Glarus?",
+    "a": "Glarus",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Zug?",
+    "a": "Zug",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Freiburg?",
+    "a": "Freiburg",
+    "alt": [
+     "Fribourg"
+    ]
+   },
+   {
+    "q": "Hauptort des Kantons Solothurn?",
+    "a": "Solothurn",
+    "alt": []
+   },
+   {
+    "q": "Hauptort von Basel-Stadt?",
+    "a": "Basel",
+    "alt": []
+   },
+   {
+    "q": "Hauptort von Basel-Landschaft?",
+    "a": "Liestal",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Schaffhausen?",
+    "a": "Schaffhausen",
+    "alt": []
+   },
+   {
+    "q": "Hauptort von Appenzell Ausserrhoden?",
+    "a": "Herisau",
+    "alt": [
+     "Trogen"
+    ]
+   },
+   {
+    "q": "Hauptort von Appenzell Innerrhoden?",
+    "a": "Appenzell",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons St. Gallen?",
+    "a": "St. Gallen",
+    "alt": [
+     "Sankt Gallen"
+    ]
+   },
+   {
+    "q": "Hauptort des Kantons Graubünden?",
+    "a": "Chur",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Aargau?",
+    "a": "Aarau",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Thurgau?",
+    "a": "Frauenfeld",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Tessin?",
+    "a": "Bellinzona",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Waadt?",
+    "a": "Lausanne",
+    "alt": []
+   },
+   {
+    "q": "Hauptort des Kantons Wallis?",
+    "a": "Sitten",
+    "alt": [
+     "Sion"
+    ]
+   },
+   {
+    "q": "Hauptort des Kantons Neuenburg?",
+    "a": "Neuenburg",
+    "alt": [
+     "Neuchâtel"
+    ]
+   },
+   {
+    "q": "Hauptort des Kantons Genf?",
+    "a": "Genf",
+    "alt": [
+     "Genève",
+     "Geneve"
+    ]
+   },
+   {
+    "q": "Hauptort des Kantons Jura?",
+    "a": "Delsberg",
+    "alt": [
+     "Delémont"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ch-kuerzel",
+  "type": "pairs",
+  "subject": "kantone",
+  "title": "Kantone und ihre Kürzel",
+  "level": "5./6. Klasse",
+  "summary": {
+   "sections": [
+    {
+     "heading": "Gut zu wissen",
+     "points": [
+      "Jeder Kanton hat ein Kürzel aus zwei Buchstaben. Du siehst es z. B. auf den Autonummern.",
+      "Die Abfrage hat 3 Teile – genau wie die Listen hier unten."
+     ]
+    },
+    {
+     "heading": "Teil 1",
+     "points": [
+      "ZH – Zürich",
+      "BE – Bern",
+      "LU – Luzern",
+      "UR – Uri",
+      "SZ – Schwyz",
+      "OW – Obwalden",
+      "NW – Nidwalden",
+      "GL – Glarus",
+      "ZG – Zug"
+     ]
+    },
+    {
+     "heading": "Teil 2",
+     "points": [
+      "FR – Freiburg",
+      "SO – Solothurn",
+      "BS – Basel-Stadt",
+      "BL – Basel-Landschaft",
+      "SH – Schaffhausen",
+      "AR – Appenzell Ausserrhoden",
+      "AI – Appenzell Innerrhoden",
+      "SG – St. Gallen",
+      "GR – Graubünden"
+     ]
+    },
+    {
+     "heading": "Teil 3",
+     "points": [
+      "AG – Aargau",
+      "TG – Thurgau",
+      "TI – Tessin",
+      "VD – Waadt",
+      "VS – Wallis",
+      "NE – Neuenburg",
+      "GE – Genf",
+      "JU – Jura"
+     ]
+    }
+   ],
+   "lernziele": [
+    "Ich kenne die Kürzel aller 26 Kantone."
+   ]
+  },
+  "pairs": [
+   {
+    "q": "Welcher Kanton hat das Kürzel ZH?",
+    "a": "Zürich",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel BE?",
+    "a": "Bern",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel LU?",
+    "a": "Luzern",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel UR?",
+    "a": "Uri",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel SZ?",
+    "a": "Schwyz",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel OW?",
+    "a": "Obwalden",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel NW?",
+    "a": "Nidwalden",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel GL?",
+    "a": "Glarus",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel ZG?",
+    "a": "Zug",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel FR?",
+    "a": "Freiburg",
+    "alt": [
+     "Fribourg"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel SO?",
+    "a": "Solothurn",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel BS?",
+    "a": "Basel-Stadt",
+    "alt": [
+     "Basel Stadt"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel BL?",
+    "a": "Basel-Landschaft",
+    "alt": [
+     "Baselland",
+     "Basel-Land",
+     "Basel Land"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel SH?",
+    "a": "Schaffhausen",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel AR?",
+    "a": "Appenzell Ausserrhoden",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel AI?",
+    "a": "Appenzell Innerrhoden",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel SG?",
+    "a": "St. Gallen",
+    "alt": [
+     "Sankt Gallen"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel GR?",
+    "a": "Graubünden",
+    "alt": [
+     "Graubunden"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel AG?",
+    "a": "Aargau",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel TG?",
+    "a": "Thurgau",
+    "alt": []
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel TI?",
+    "a": "Tessin",
+    "alt": [
+     "Ticino"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel VD?",
+    "a": "Waadt",
+    "alt": [
+     "Vaud"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel VS?",
+    "a": "Wallis",
+    "alt": [
+     "Valais"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel NE?",
+    "a": "Neuenburg",
+    "alt": [
+     "Neuchâtel"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel GE?",
+    "a": "Genf",
+    "alt": [
+     "Genève",
+     "Geneve"
+    ]
+   },
+   {
+    "q": "Welcher Kanton hat das Kürzel JU?",
+    "a": "Jura",
+    "alt": []
+   }
+  ]
+ }
+]);
