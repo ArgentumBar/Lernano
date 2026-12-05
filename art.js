@@ -112,10 +112,10 @@ ${anim.blink(85, 64, `<ellipse cx="85" cy="64" rx="6.2" ry="7" fill="url(#${u}ey
 // Jedes Tier besteht aus Foto-Ebenen: Körper, Kopf, Schwanz und zwei Augenlidern.
 const PHOTO_PETS = {"koala": {"box": [0.0, 16.7, 140.0, 135.3], "neck": [41.0, 68.8], "tail": null, "lids": [[27.0, 42.1, 7.4, 6.1, 42.8], [46.3, 43.9, 7.4, 6.1, 44.6]]}, "panther": {"box": [0.0, 29.8, 140.0, 122.2], "neck": [21.1, 71.1], "tail": [115.7, 65.8], "lids": [[9.6, 45.7, 6.9, 5.1, 46.4], [22.9, 46.5, 6.9, 5.1, 47.1]]}, "cat": {"box": [0.0, 25.5, 140.0, 126.5], "neck": [25.2, 69.1], "tail": [104.5, 100.3], "lids": [[15.5, 47.5, 7.2, 6.4, 48.1], [27.0, 47.9, 7.2, 6.4, 48.6]]}, "dog": {"box": [0.0, 18.2, 140.0, 133.8], "neck": [29.5, 65.6], "tail": [122.9, 98.0], "lids": [[16.7, 31.8, 7.1, 6.3, 32.4], [30.7, 32.7, 7.1, 6.3, 33.3]]}};
 const PET_MOTION = {
-  koala:   {head:'0;-3.5;-3.5;2.5;2.5;0', headDur:8,  tail:null},
-  panther: {head:'0;3;3;-2;-2;0',        headDur:7,  tail:'0;7;9;-2;-4;0', tailDur:5.5},
-  cat:     {head:'0;-4;-4;2;2;0',        headDur:6.5, tail:'0;4;6;-3;-2;0', tailDur:3.8},
-  dog:     {head:'0;-5;-5;3;3;0',        headDur:5.5, tail:'0;9;-7;9;-7;0', tailDur:1.1}
+  koala:   {head:'0;-1.4;-1.4;0.9;0.9;0',   headDur:9,   tail:null},
+  panther: {head:'0;1.1;1.1;-0.7;-0.7;0',   headDur:9.5, tail:'0;2.5;3.2;-1;-1.5;0', tailDur:7},
+  cat:     {head:'0;-1.5;-1.5;1;1;0',       headDur:8,   tail:'0;1.8;2.6;-1.2;-0.8;0', tailDur:5.5},
+  dog:     {head:'0;-1.8;-1.8;1.1;1.1;0',   headDur:7.5, tail:'0;3;-2;3;-2;0', tailDur:1.9}
 };
 const PET_ALIAS = {bunny:'koala'};
 function petKey(pet){ return PHOTO_PETS[pet] ? pet : (PET_ALIAS[pet] || 'cat'); }
@@ -132,18 +132,12 @@ function petSVG(pet, x=0, y=0, opts={}){
   const headAnim = still ? '' : `<animateTransform attributeName="transform" type="rotate" values="${rotVals(M.head, P.neck[0], P.neck[1])}" keyTimes="0;0.18;0.42;0.6;0.82;1" dur="${M.headDur}s" repeatCount="indefinite" calcMode="spline" keySplines="${'0.45 0 0.55 1;'.repeat(5).slice(0,-1)}"/>`;
   const tail = P.tail ? `<g>${still ? '' : `<animateTransform attributeName="transform" type="rotate" values="${rotVals(M.tail, P.tail[0], P.tail[1])}" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="${M.tailDur}s" repeatCount="indefinite" calcMode="spline" keySplines="${'0.45 0 0.55 1;'.repeat(5).slice(0,-1)}"/>`}<image href="${img('tail')}" x="${bx}" y="${by}" width="${bw}" height="${bh}"/></g>` : '';
   const lids = still ? '' : P.lids.map(([lx, ly, lw, lh, top], i)=>`<g transform="translate(0 ${top})"><g transform="scale(1 0.001)"><animateTransform attributeName="transform" type="scale" values="1 0.001;1 0.001;1 1;1 1;1 0.001;1 0.001" keyTimes="0;0.9;0.925;0.94;0.965;1" dur="${(4.7 + (k.length % 3) * 0.6).toFixed(1)}s" repeatCount="indefinite"/><image href="${img('lid' + i)}" x="${lx}" y="${ly - top}" width="${lw}" height="${lh}"/></g></g>`).join('');
-  const breathe = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1.006 1.014;1 1" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>`;
-  // Hüpfen + Umdrehen beim Erscheinen und beim Antippen
-  const go = `${u}hit.click`, begin = opts.intro ? `0.5s;${go}` : go;
-  const KT = '0;0.08;0.2;0.3;0.62;0.72;0.82;1';
-  const hop = still ? '' : `<animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 -18;0 0;0 0;0 -10;0 0;0 0" keyTimes="${KT}" dur="2.8s" begin="${begin}" calcMode="spline" keySplines="0.3 0 0.7 1;0.2 0.7 0.4 1;0.6 0 0.8 0.5;0 0 1 1;0.2 0.7 0.4 1;0.6 0 0.8 0.5;0 0 1 1"/>`;
-  const flip = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;-1 1;-1 1;1 1;1 1;1 1" keyTimes="${KT}" dur="2.8s" begin="${begin}" calcMode="spline" keySplines="0 0 1 1;0.5 0 0.5 1;0 0 1 1;0 0 1 1;0.5 0 0.5 1;0 0 1 1;0 0 1 1"/>`;
-  const squash = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1.04 0.94;0.97 1.04;1.05 0.93;1 1;0.98 1.03;1.03 0.96;1 1" keyTimes="${KT}" dur="2.8s" begin="${begin}"/>`;
-  const shadowAnim = still ? '' : `<animate attributeName="rx" values="56;58;40;58;56;46;56;56" keyTimes="${KT}" dur="2.8s" begin="${begin}"/><animate attributeName="opacity" values="1;1;0.55;1;1;0.75;1;1" keyTimes="${KT}" dur="2.8s" begin="${begin}"/>`;
+  const breathe = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1.003 1.008;1 1" dur="3.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>`;
+  const hop = '', flip = '', squash = '', shadowAnim = '';
   const cx = 70, ground = by + bh - 1;
   return `<g transform="translate(${x} ${y})"><defs><radialGradient id="${u}sh0"><stop offset="0" stop-color="#1B1033" stop-opacity="0.42"/><stop offset="1" stop-color="#1B1033" stop-opacity="0"/></radialGradient></defs>`
     + `<ellipse cx="${cx}" cy="${ground}" rx="56" ry="6.5" fill="url(#${u}sh0)">${shadowAnim}</ellipse>`
-    + `<g id="${u}hit" style="cursor:pointer">${hop ? '' : ''}<g>${hop}`
+    + `<g><g>`
     + `<g transform="translate(${cx} ${ground})"><g>${flip}<g>${squash}<g>${breathe}<g transform="translate(${-cx} ${-ground})">`
     + tail
     + `<image href="${img('body')}" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>`
