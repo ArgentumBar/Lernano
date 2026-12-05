@@ -555,12 +555,12 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <button data-tab="room" style="--c:#B5603A;--bg:#FFE0CC"><span class="navdot" id="dotR" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Haus</button>
 </nav>
 
-<script src="art.js?v=17"></script>
-<script src="room.js?v=17"></script>
-<script src="mathgen.js?v=17"></script>
-<script src="scene.js?v=17"></script>
-<script src="topics.js?v=17"></script>
-<script src="topics2.js?v=17"></script>
+<script src="art.js?v=18"></script>
+<script src="room.js?v=18"></script>
+<script src="mathgen.js?v=18"></script>
+<script src="scene.js?v=18"></script>
+<script src="topics.js?v=18"></script>
+<script src="topics2.js?v=18"></script>
 <script>
 "use strict";
 /* ================= Grunddaten ================= */
@@ -586,8 +586,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jede richtige Antwort bringt Münzen.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede richtige Antwort bringt 2 Münzen.'}
 };
-const APP_VERSION = 17;
-const WHATS_NEW = 'Neu: drei weitere Landschaften – Stadt, Dschungel und Wüste. In jeder versteckt sich Mary. Findest du sie?';
+const APP_VERSION = 18;
+const WHATS_NEW = 'Alles ist jetzt günstiger! Landschaften kosten nur noch 1 Münze pro Stelle.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -618,15 +618,15 @@ function starUnlocked(id){ return owns(id); }
 // Jede richtige Antwort bringt Münzen (schwierigere mehr). Mit Münzen schaltet man frei, was man möchte.
 // Der Preis steigt mit jedem Kauf in der gleichen Kategorie: die ersten sind günstig, spätere teurer.
 const SHOP = {
-  item: {base:20, step:15, name:'Schmuck'},
-  pet:  {base:45, step:35, name:'Haustier'},
-  look: {base:35, step:30, name:'Kleider'},
-  room: {base:12, step:7,  name:'Zimmer'},
-  acc:  {base:10, step:5,  name:'Accessoire'},
-  land: {base:6,  step:3,  name:'Landschaft'},
-  char: {base:60, step:60, name:'Charakter'}
+  item: {base:8,  step:4,  name:'Schmuck'},
+  pet:  {base:15, step:8,  name:'Haustier'},
+  look: {base:12, step:6,  name:'Kleider'},
+  room: {base:5,  step:2,  name:'Zimmer'},
+  acc:  {base:4,  step:2,  name:'Accessoire'},
+  land: {base:1,  step:0,  name:'Landschaft'},
+  char: {base:25, step:15, name:'Charakter'}
 };
-const LAND_ALL_PRICE = 150;
+const LAND_ALL_PRICE = 10;
 let RUN = {coins:0};   // Münzen der laufenden Übung (für die Ergebnis-Anzeige)
 function catOf(id){
   const r = REWARDS.find(x=>x.id === id); if (r) return r.type;
@@ -652,7 +652,7 @@ function priceOf(id){
     const [k, st] = landSetOf(id);
     if (id === st.prefix + 'all') return LAND_ALL_PRICE;
     const n = st.items.filter(it=>it.id !== 'all' && S.owned && S.owned[st.prefix + it.id] && landSetOf(st.prefix + it.id)[0] === k).length;
-    return st.base + SHOP.land.step * n;
+    return SHOP.land.base + SHOP.land.step * n;   // Landschaften: 1 Münze pro Stelle
   }
   const c = SHOP[catOf(id)]; return c.base + c.step * ownedIn(catOf(id));
 }
