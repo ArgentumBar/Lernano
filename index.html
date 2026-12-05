@@ -555,12 +555,12 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <button data-tab="room" style="--c:#B5603A;--bg:#FFE0CC"><span class="navdot" id="dotR" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Haus</button>
 </nav>
 
-<script src="art.js?v=16"></script>
-<script src="room.js?v=16"></script>
-<script src="mathgen.js?v=16"></script>
-<script src="scene.js?v=16"></script>
-<script src="topics.js?v=16"></script>
-<script src="topics2.js?v=16"></script>
+<script src="art.js?v=17"></script>
+<script src="room.js?v=17"></script>
+<script src="mathgen.js?v=17"></script>
+<script src="scene.js?v=17"></script>
+<script src="topics.js?v=17"></script>
+<script src="topics2.js?v=17"></script>
 <script>
 "use strict";
 /* ================= Grunddaten ================= */
@@ -586,8 +586,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jede richtige Antwort bringt Münzen.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede richtige Antwort bringt 2 Münzen.'}
 };
-const APP_VERSION = 16;
-const WHATS_NEW = 'Neu auf der Startseite: «Meine Welt» mit Charaktere, Garderobe, Haustiere, Landschaften und Haus. Charaktere lassen sich wählen, die Landschaften kommen nach und nach dazu.';
+const APP_VERSION = 17;
+const WHATS_NEW = 'Neu: drei weitere Landschaften – Stadt, Dschungel und Wüste. In jeder versteckt sich Mary. Findest du sie?';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -647,7 +647,15 @@ function owns(id){
   return !!c && owns('char:' + c.id);
 }
 function ownedIn(cat){ return Object.keys(S.owned || {}).filter(id=>catOf(id) === cat && id !== 'land:all' && !CHARACTERS.some(c=>c.looks[0] === id)).length; }
-function priceOf(id){ if (id === 'land:all') return LAND_ALL_PRICE; const c = SHOP[catOf(id)]; return c.base + c.step * ownedIn(catOf(id)); }
+function priceOf(id){
+  if (catOf(id) === 'land') {   // jede Landschaft hat ihre eigene Preisleiter
+    const [k, st] = landSetOf(id);
+    if (id === st.prefix + 'all') return LAND_ALL_PRICE;
+    const n = st.items.filter(it=>it.id !== 'all' && S.owned && S.owned[st.prefix + it.id] && landSetOf(st.prefix + it.id)[0] === k).length;
+    return st.base + SHOP.land.step * n;
+  }
+  const c = SHOP[catOf(id)]; return c.base + c.step * ownedIn(catOf(id));
+}
 function coins(){ return S.coins || 0; }
 function addCoins(n){ if (TEST || !n) return; S.coins = coins() + n; RUN.coins += n; updateCoinPills(); }
 const COIN = '<svg class="coin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><radialGradient id="coinG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#F5C33B"/><stop offset="1" stop-color="#B9800F"/></radialGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#coinG)" stroke="#9A6A0A" stroke-width="1"/><circle cx="12" cy="12" r="7" fill="none" stroke="#FFF6C8" stroke-width="1.2" opacity=".8"/><path d="M12 7.5v9M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.6-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2" stroke="#8A5A06" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
@@ -765,8 +773,11 @@ function unlockedCount(){ return REWARDS.filter(r=>owns(r.id)).length; }
 function isUnlocked(id){ return owns(id); }
 function needFor(id){ const i = REWARDS.findIndex(r=>r.id===id); return (i+2) - passedCount(); }
 function levelName(){ return (LEVELS.find(l=>l[0]===S.level)||LEVELS[0])[1]; }
-function landOwned(){ return LAND_ITEMS.filter(it=>owns('land:' + it.id)); }
-function landCount(){ return landOwned().length; }
+function landSet(){ return LAND_SETS[S.landSel] ? S.landSel : 'alpstein'; }
+function landOwned(setId){ const st = LAND_SETS[setId || landSet()]; return st.items.filter(it=>owns(st.prefix + it.id)); }
+function allLandIds(){ return Object.values(LAND_SETS).flatMap(st=>st.items.map(it=>st.prefix + it.id)); }
+function landSetOf(id){ return Object.entries(LAND_SETS).filter(([k, st])=>String(id).startsWith(st.prefix)).sort((a, b)=>b[1].prefix.length - a[1].prefix.length)[0]; }
+function landCount(){ return Object.keys(LAND_SETS).reduce((n, k)=>n + landOwned(k).length, 0); }
 function accCount(){ return ACC.filter(a=>owns(a.id)).length; }
 function accUnlocked(id){ return owns(id); }
 
@@ -907,7 +918,7 @@ function renderHome(){
   $('#homeName').textContent = userName() + '!';
   const txt = $('#progText'); txt.textContent = '';
   // günstigstes noch nicht gekauftes Ding
-  const cands = REWARDS.map(r=>r.id).concat(LOOKS.map(l=>l.id), ROOM_ITEMS.map(r=>r.id), ACC.map(a=>a.id), LAND_ITEMS.filter(x=>x.id !== 'all').map(x=>'land:' + x.id)).filter(id=>!owns(id));
+  const cands = REWARDS.map(r=>r.id).concat(LOOKS.map(l=>l.id), ROOM_ITEMS.map(r=>r.id), ACC.map(a=>a.id), allLandIds().filter(id=>!/:all$/.test(id) && !/:mary$/.test(id))).filter(id=>!owns(id));
   let pct;
   if (TEST || !cands.length) { txt.append(coinPill(), ' Alles freigeschaltet – du bist ein Profi!'); pct = 100; }
   else {
@@ -1605,10 +1616,9 @@ function renderChars(){
 /* ================= Landschaften ================= */
 const LANDSCAPES = [
   {id:'alpstein', name:'Alpstein'},
-  {id:'dschungel', name:'Dschungel', soon:true},
-  {id:'wueste', name:'Wüste', soon:true},
-  {id:'stadt', name:'Stadt', soon:true},
-  {id:'meer', name:'Meer', soon:true}
+  {id:'stadt', name:'Stadt'},
+  {id:'dschungel', name:'Dschungel'},
+  {id:'wueste', name:'Wüste'}
 ];
 
 /* ================= Zimmer ================= */
@@ -1664,23 +1674,31 @@ function renderLand(){
   const soon = !!sel.soon;
   $('#landSoon').hidden = !soon; $('#landWrap').hidden = soon; $('#landInfo').hidden = soon; $('#landGrid').hidden = soon;
   if (soon) { const box = $('#landSoon'); box.textContent = ''; box.append(el('b',{text:sel.name}), el('span',{text:'Diese Landschaft kommt bald! Bis dahin kannst du den Alpstein aus dem Nebel holen.'})); return; }
-  const on = landOwned(), n = on.length;
-  $('#landBox').innerHTML = landscapeSVG(on);
+  const K = sel.id, ST = LAND_SETS[K], on = landOwned(K), n = on.length, total = ST.items.length;
+  $('#landBox').innerHTML = landscapeSVG(on, K);
   const full = on.some(it=>it.id === 'all');
-  $('#landInfo').textContent = full || n >= LAND_ITEMS.length ? 'Der Nebel ist weg – dein Alpstein-Panorama ist komplett!' : n + ' von ' + LAND_ITEMS.length + ' Stellen sind sichtbar. Such dir aus, wo der Nebel als Nächstes verschwinden soll.';
+  const maryFound = owns(ST.prefix + 'mary');
+  $('#landInfo').textContent = full || n >= total ? 'Der Nebel ist weg – ' + ST.name + ' ist komplett!'
+    : n + ' von ' + total + ' Stellen sind sichtbar. ' + (ST.items.some(it=>it.id === 'mary') ? (maryFound ? 'Mary hast du schon gefunden!' : 'Irgendwo versteckt sich Mary – findest du sie?') : 'Such dir aus, wo der Nebel als Nächstes verschwinden soll.');
   const g = $('#landGrid'); g.textContent=''; g.className = 'grid3';
-  LAND_ITEMS.forEach((it, i)=>{
-    if (owns('land:' + it.id)) { const b = el('div',{class:'item', 'aria-pressed':'true', html:landItemIcon(i+1)}); b.append(el('span',{text:it.name})); return g.append(b); }
-    if (it.id === 'all' && LAND_ITEMS.some(x=>x.id !== 'all' && !owns('land:' + x.id))) return;   // Panorama erst am Schluss
-    g.append(shopItem('land:' + it.id, it.name, landItemIcon(i+1), ()=>renderLand()));
+  ST.items.forEach((it, i)=>{
+    const id = ST.prefix + it.id, secret = it.id === 'mary' && !owns(id);
+    if (owns(id)) { const b = el('div',{class:'item', 'aria-pressed':'true', html:landItemIcon(i+1, K)}); b.append(el('span',{text:it.name})); return g.append(b); }
+    if (it.id === 'all' && ST.items.some(x=>x.id !== 'all' && !owns(ST.prefix + x.id))) return;   // ganzes Bild erst am Schluss
+    // Marys Versteck bleibt geheim, bis man es kauft
+    g.append(shopItem(id, secret ? 'Geheimes Versteck' : it.name, secret ? '<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4A2B7A"/><text x="24" y="33" text-anchor="middle" font-size="26" font-weight="800" fill="#FFD86B">?</text></svg>' : landItemIcon(i+1, K), ()=>{ renderLand(); if (it.id === 'mary') setTimeout(()=>alertSheet('Gefunden!', 'Da ist Mary – ' + it.name.replace('Mary ', '') + '!'), 300); }));
   });
 }
+function alertSheet(title, text){
+  const ov = el('div',{class:'sheet-bg', role:'dialog', 'aria-modal':'true'});
+  ov.append(el('div',{class:'sheet'}, el('h3',{text:title}), el('p',{text:text}), el('button',{class:'btn btn-pink', text:'Super!', onclick:()=>ov.remove()})));
+  document.body.append(ov); confetti();
+}
 
-/* Landschaft gross ansehen: antippen öffnet, mit zwei Fingern zoomen, ziehen zum Verschieben */
 function openLandViewer(){
   const ov = el('div',{class:'lview', role:'dialog', 'aria-modal':'true', 'aria-label':'Landschaft gross'});
   const stage = el('div',{class:'lv-stage'});
-  const inner = el('div',{class:'lv-inner', html:landscapeSVG(landOwned())});
+  const inner = el('div',{class:'lv-inner', html:landscapeSVG(landOwned(), landSet())});
   stage.append(inner); ov.append(stage);
   const hint = el('div',{class:'lv-hint', text:'Mit zwei Fingern zoomen · doppelt tippen · ziehen zum Verschieben'});
   const close = el('button',{class:'lv-btn lv-close', 'aria-label':'Schliessen', text:'×'});
