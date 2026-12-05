@@ -30,7 +30,7 @@ const LAND_ITEMS = [
   {id:"all", name:"Das ganze Panorama", shapes:[[768, 512, 1100, 800]]}
 ];
 function landscapeSVG(n){
-  const u = artUid(), on = LAND_ITEMS.slice(0, n);
+  const u = artUid(), on = Array.isArray(n) ? n : LAND_ITEMS.slice(0, n); n = on.length;
   const full = on.some(i=>i.id === 'all');
   const img = (extra) => `<image href="${LAND_IMG}" x="0" y="0" width="${LAND_W}" height="${LAND_H}" preserveAspectRatio="xMidYMid slice" ${extra||''}/>`;
   const label = `Deine Landschaft im Alpstein – ${n} von ${LAND_ITEMS.length} Stellen sind sichtbar`;

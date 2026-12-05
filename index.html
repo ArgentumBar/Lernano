@@ -162,6 +162,31 @@ nav.tabs button[aria-current="page"] svg{transform:scale(1.08)}
 .toast .ic{width:48px;height:48px;border-radius:14px;background:#A8DDFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .scene{border-radius:24px;overflow:hidden;border:3px solid var(--line);line-height:0}
 .scene svg{width:100%;height:auto;display:block}
+.coinpill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 6px;border-radius:999px;background:#FFF3C4;color:#6B4700;font-size:16px;font-weight:800;vertical-align:middle;line-height:1}
+.coinpill .coin{width:22px;height:22px}
+#progText .coinpill{margin-right:4px}
+.item.shop{position:relative}
+.item.shop > svg, .item.shop > img{filter:grayscale(.85) brightness(.75);opacity:.75}
+.item.shop.afford{border-color:#FFD86B}
+.item.shop.afford > svg{filter:none;opacity:1}
+.price{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#FFF3C4;color:#6B4700;font-weight:800;font-size:13px}
+.price .coin{width:15px;height:15px}
+.look.locked img{filter:grayscale(.8) brightness(.8)}
+.look.locked{opacity:1}
+.cointoast{background:#FFF3C4;color:#6B4700}
+.sheet-bg{position:fixed;inset:0;z-index:90;background:rgba(14,8,32,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.sheet{width:min(440px,100%);background:#fff;color:var(--ink);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:10px;text-align:center;margin-bottom:env(safe-area-inset-bottom)}
+.sheet h3{margin:0;font-size:24px}.sheet p{margin:0;font-weight:700;line-height:1.45}.sheet .muted{color:#6B5A8E}
+.sheet-ic{display:flex;justify-content:center}.sheet-ic svg{width:110px;height:110px}
+.welcome{position:fixed;inset:0;z-index:95;background:radial-gradient(120% 80% at 50% 0%,#5B3BA8 0%,#2B1A4F 70%);overflow:auto;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 24px) 18px 30px}
+.wbox{width:min(460px,100%);display:flex;flex-direction:column;gap:12px}
+.wbox h1{margin:0;font-size:32px}
+.wbox input{height:56px!important;min-height:0!important;padding:0 16px!important;font-size:20px!important;flex:none}
+.wbox .brand{align-self:flex-start;padding:5px 14px;border-radius:999px;background:var(--card);font-weight:800;color:var(--pinkT)}
+.wfigs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wfig{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:22px;border:3px solid transparent;background:var(--card);color:#fff;font-weight:800;font-size:17px}
+.wfig img{height:190px;width:auto}
+.wfig[aria-pressed="true"]{border-color:var(--pink);background:#4A2B7A}
 .roombox{border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#E9DDCF;touch-action:none}
 .roombox svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 .roombox .ritem{cursor:grab}
@@ -224,14 +249,14 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
     </div>
     <h1 id="h-home" style="display:flex;flex-direction:column">
       <span style="font-weight:700;font-size:20px;color:var(--muted)">Herzlich Willkommen,</span>
-      <span style="font-weight:800;font-size:42px;color:var(--pinkT)">Mary!</span>
+      <span style="font-weight:800;font-size:42px;color:var(--pinkT)" id="homeName">Mary!</span>
     </h1>
     <div class="card" style="border-radius:32px;overflow:hidden;display:flex;flex-direction:column;gap:12px">
       <div class="stage" id="homeStage" style="height:280px"><div class="glow"></div></div>
       <div class="row">
         <div style="flex:1;display:flex;flex-direction:column;gap:6px">
           <div id="progText" style="font-size:14px;font-weight:700;color:#E6DDFB"></div>
-          <div class="bar" role="progressbar" aria-label="Fortschritt bis zur nächsten Belohnung für Mary" aria-valuemin="0" aria-valuemax="100" id="progBarWrap"><div id="progBar" style="width:0%"></div></div>
+          <div class="bar" role="progressbar" aria-label="Fortschritt bis zur nächsten Belohnung" aria-valuemin="0" aria-valuemax="100" id="progBarWrap"><div id="progBar" style="width:0%"></div></div>
         </div>
         <div class="secret" role="img" aria-label="Geheime Belohnung, noch gesperrt">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF8CC6" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path d="M12 21 8 9l4-6 4 6Z"/></svg>
@@ -265,7 +290,7 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <section class="screen" id="s-test" aria-labelledby="h-test">
     <div><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Start</button></div>
     <h1 id="h-test" style="font-size:34px;font-weight:800">Testbereich</h1>
-    <p class="muted" style="margin:0;font-weight:700;line-height:1.45">Hier ist alles freigeschaltet: alle Belohnungen, Haustiere, Accessoires, die ganze Landschaft und alle Voci-Schritte. Quiz, Voci und Mathe funktionieren normal. Nichts davon wird gespeichert – Marys echter Stand bleibt unverändert.</p>
+    <p class="muted" style="margin:0;font-weight:700;line-height:1.45">Hier ist alles freigeschaltet: alle Belohnungen, Haustiere, Accessoires, die ganze Landschaft und alle Voci-Schritte. Quiz, Voci und Mathe funktionieren normal. Nichts davon wird gespeichert – der echte Stand bleibt unverändert.</p>
     <div class="card white" style="display:flex;flex-direction:column;gap:10px;border-radius:30px">
       <div class="lbl">Ansehen</div>
       <div class="tgrid">
@@ -281,6 +306,7 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
       <div class="tgrid" id="testSubj"></div>
     </div>
     <button class="btn btn-pink" id="testExit">Testbereich beenden</button>
+    <button class="btn btn-ghost" id="newLogin">Neu anmelden (alles von vorne)</button>
   </section>
 
   <!-- FACH -->
@@ -443,8 +469,8 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
 
   <!-- GARDEROBE -->
   <section class="screen" id="s-wardrobe" aria-labelledby="h-wardrobe">
-    <h1 id="h-wardrobe" style="font-size:34px;font-weight:800">Garderobe</h1>
-    <div class="hintpill">Belohnungen aus NMG, Deutsch, Chemie, M&I und Kantone: Jedes geschaffte Thema bringt Mary etwas Neues.</div>
+    <h1 id="h-wardrobe" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Garderobe<span class="coinslot"></span></h1>
+    <div class="hintpill">Mit deinen Münzen schaltest du Kleider und Schmuck frei. Tippe auf etwas Gesperrtes, um es zu kaufen.</div>
     <div class="card" style="border-radius:32px"><div class="stage" id="wardStage" style="height:280px"><div class="glow"></div></div></div>
     <div class="sectionlabel">Figur & Kleider</div>
     <div class="looks" id="lookGrid"></div>
@@ -454,23 +480,23 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
 
   <!-- ZIMMER -->
   <section class="screen" id="s-room" aria-labelledby="h-room">
-    <h1 id="h-room" style="font-size:34px;font-weight:800">Mein Zimmer</h1>
+    <h1 id="h-room" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Mein Zimmer<span class="coinslot"></span></h1>
     <div class="roombox" id="roomBox"></div>
     <div class="row" style="gap:8px;justify-content:space-between;align-items:center">
       <div class="muted small" id="roomHint" style="font-weight:800;flex:1">Ziehe die Möbel an ihren Platz.</div>
       <button class="chip" id="roomRemove" hidden>Wegräumen</button>
     </div>
-    <div class="hintpill">Jeder geschaffte Teil (Quiz, Kantone, Voci-Schritt oder Mathe) bringt etwas Neues: Möbel und Pflanzen fürs Zimmer oder neue Kleider in der Garderobe.</div>
+    <div class="hintpill">Kaufe Möbel und Pflanzen mit deinen Münzen. Die ersten sind günstig, spätere werden teurer.</div>
     <div class="sectionlabel">Möbel & Pflanzen <span class="muted small" id="roomCount"></span></div>
     <div class="grid3" id="roomGrid"></div>
   </section>
 
   <!-- HAUSTIER -->
   <section class="screen" id="s-pets" aria-labelledby="h-pets">
-    <h1 id="h-pets" style="font-size:34px;font-weight:800">Haustier</h1>
+    <h1 id="h-pets" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Haustier<span class="coinslot"></span></h1>
     <div class="petbox" id="petBox"></div>
     <div class="sectionlabel">Accessoires <span class="muted small" id="accCount"></span></div>
-    <div class="hintpill">Aus Mathe: Jede richtige Rechnung gibt deinem Haustier ein Accessoire. Tippe zum An- und Ausziehen.</div>
+    <div class="hintpill">Kaufe Accessoires mit deinen Münzen. Tippe zum An- und Ausziehen.</div>
     <div class="grid2" id="accGrid"></div>
     <div class="sectionlabel">Haustiere</div>
     <div class="grid2" id="petGrid"></div>
@@ -478,7 +504,7 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
 
   <!-- LANDSCHAFT -->
   <section class="screen" id="s-land" aria-labelledby="h-land">
-    <h1 id="h-land" style="font-size:34px;font-weight:800">Meine Landschaft</h1>
+    <h1 id="h-land" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Meine Landschaft<span class="coinslot"></span></h1>
     <div class="landwrap"><button class="scene" id="landBox" aria-label="Landschaft vergrössern"></button><span class="landzoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Antippen zum Vergrössern</span></div>
     <div class="hintpill" id="landInfo"></div>
     <div class="grid2" id="landGrid"></div>
@@ -493,12 +519,12 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <button data-tab="room" style="--c:#B5603A;--bg:#FFE0CC"><span class="navdot" id="dotR" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Zimmer</button>
 </nav>
 
-<script src="art.js?v=14"></script>
-<script src="room.js?v=14"></script>
-<script src="mathgen.js?v=14"></script>
-<script src="scene.js?v=14"></script>
-<script src="topics.js?v=14"></script>
-<script src="topics2.js?v=14"></script>
+<script src="art.js?v=15"></script>
+<script src="room.js?v=15"></script>
+<script src="mathgen.js?v=15"></script>
+<script src="scene.js?v=15"></script>
+<script src="topics.js?v=15"></script>
+<script src="topics2.js?v=15"></script>
 <script>
 "use strict";
 /* ================= Grunddaten ================= */
@@ -515,17 +541,17 @@ const REWARDS = [
   {id:'panther',  name:'Schwarzer Panther', type:'pet'}
 ];
 const SUBJECTS = {
-  nmg:     {name:'NMG',         kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
-  deutsch: {name:'Deutsch',     kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
+  nmg:     {name:'NMG',         kind:'topic', hint:'Jede richtige Antwort bringt Münzen. Schwierigere Themen bringen mehr.'},
+  deutsch: {name:'Deutsch',     kind:'topic', hint:'Jede richtige Antwort bringt Münzen. Schwierigere Themen bringen mehr.'},
   en:      {name:'Englisch',    kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
   fr:      {name:'Französisch', kind:'voci',  hint:'Jede richtige Antwort schaltet etwas für deine Landschaft frei.'},
   mathe:   {name:'Mathe',       kind:'mathe', hint:'Jede richtige Rechnung gibt deinem Haustier ein Accessoire.'},
-  chemie:  {name:'Chemie',      kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
-  mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
-  kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
+  chemie:  {name:'Chemie',      kind:'topic', hint:'Jede richtige Antwort bringt Münzen. Schwierigere Themen bringen mehr.'},
+  mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jede richtige Antwort bringt Münzen.'},
+  kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede richtige Antwort bringt 2 Münzen.'}
 };
-const APP_VERSION = 14;
-const WHATS_NEW = 'Neu: Mein Zimmer mit 15 Möbeln und Pflanzen zum Einrichten, Lia als neue Figur mit drei Outfits in der Garderobe. Jeder geschaffte Teil bringt etwas Neues.';
+const APP_VERSION = 15;
+const WHATS_NEW = 'Neu: Münzen! Jede richtige Antwort bringt Münzen, schwierige mehr. Damit schaltest du selbst frei, was du willst. Beim ersten Start meldest du dich mit deinem Namen an. Vorlesen nur noch mit Frauenstimmen.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -537,26 +563,120 @@ const LOOKS = [
   {id:'look-o2', name:'Lia im Lila-Shirt', img:'look-o2.webp?v=12', fit:{head:[300,166,-8,1.06,298,146], neck:[300,163,0,1,298,146], wrist:[382,360,-20,1,385,450]}},
   {id:'look-o1', name:'Lia mit Rock',     img:'look-o1.webp?v=12', fit:{head:[306,168,-12,1.1,298,146], neck:[306,165,0,1,298,146]}}
 ];
-function curLook(){ const l = LOOKS.find(x=>x.id === S.look); return l && (l.id === 'mary' || starUnlocked(l.id)) ? l : LOOKS[0]; }
-/* Sterne: jeder geschaffte Teil bringt die nächste Belohnung aus STAR_REWARDS (Kleider und Möbel) */
-function starsCount(){ return TEST ? STAR_REWARDS.length : Math.min(S.stars || 0, STAR_REWARDS.length); }
-function starUnlocked(id){ const i = STAR_REWARDS.indexOf(id); return i > -1 && i < starsCount(); }
-function starInfo(id){
-  const L = LOOKS.find(l=>l.id === id);
-  if (L) return {html:'<img src="' + L.img + '" alt="" style="height:100px;width:auto">', name:'Neue Kleider: ' + L.name};
-  const it = roomItem(id); return {html:roomIcon(id), name:it.name + ' fürs Zimmer'};
+function curLook(){ const l = LOOKS.find(x=>x.id === S.look); return l && owns(l.id) ? l : (LOOKS.find(x=>x.id === S.startLook) || LOOKS[0]); }
+function starUnlocked(id){ return owns(id); }
+/* ================= Münzen & Errungenschaften ================= */
+// Jede richtige Antwort bringt Münzen (schwierigere mehr). Mit Münzen schaltet man frei, was man möchte.
+// Der Preis steigt mit jedem Kauf in der gleichen Kategorie: die ersten sind günstig, spätere teurer.
+const SHOP = {
+  item: {base:20, step:15, name:'Schmuck'},
+  pet:  {base:45, step:35, name:'Haustier'},
+  look: {base:35, step:30, name:'Kleider'},
+  room: {base:12, step:7,  name:'Zimmer'},
+  acc:  {base:10, step:5,  name:'Accessoire'},
+  land: {base:6,  step:3,  name:'Landschaft'}
+};
+const LAND_ALL_PRICE = 150;
+let RUN = {coins:0};   // Münzen der laufenden Übung (für die Ergebnis-Anzeige)
+function catOf(id){
+  const r = REWARDS.find(x=>x.id === id); if (r) return r.type;
+  if (LOOKS.some(l=>l.id === id)) return 'look';
+  if (typeof roomItem === 'function' && roomItem(id)) return 'room';
+  if (ACC.some(a=>a.id === id)) return 'acc';
+  if (String(id).startsWith('land:')) return 'land';
+  return null;
 }
-function giveStar(key, rewards){
+function owns(id){ return !!TEST || id === 'mary' || id === (S.startLook || 'mary') || !!(S.owned && S.owned[id]); }
+function ownedIn(cat){ return Object.keys(S.owned || {}).filter(id=>catOf(id) === cat && id !== 'land:all').length; }
+function priceOf(id){ if (id === 'land:all') return LAND_ALL_PRICE; const c = SHOP[catOf(id)]; return c.base + c.step * ownedIn(catOf(id)); }
+function coins(){ return S.coins || 0; }
+function addCoins(n){ if (TEST || !n) return; S.coins = coins() + n; RUN.coins += n; updateCoinPills(); }
+const COIN = '<svg class="coin" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><radialGradient id="coinG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#F5C33B"/><stop offset="1" stop-color="#B9800F"/></radialGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#coinG)" stroke="#9A6A0A" stroke-width="1"/><circle cx="12" cy="12" r="7" fill="none" stroke="#FFF6C8" stroke-width="1.2" opacity=".8"/><path d="M12 7.5v9M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.6-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2" stroke="#8A5A06" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+function coinPill(){ return el('span',{class:'coinpill', html: COIN + '<b>' + (TEST ? '∞' : coins()) + '</b>'}); }
+function updateCoinPills(){ $$('.coinpill b').forEach(b=>b.textContent = TEST ? '∞' : coins()); }
+// Münzen pro richtiger Antwort beim ersten Versuch
+function coinsForAnswer(){
+  if (sess.kind === 'math') return sess.item.trainer ? [1, 2, 3, 5][(S.mt && S.mt.level || 2) - 1] : 2;
+  if (sess.kind === 'voci') return {1:1, 2:3, 3:2}[sess.step] || 1;
+  if (sess.kind === 'pairs') return 2;
+  return 2;
+}
+function topicCoins(t){ return /sek/i.test(t && t.level || '') ? 3 : 2; }
+// Bonus für einen geschafften Teil (nur beim ersten Mal; Mathe-Trainer jede Runde)
+function giveStar(key, rewards, bonus){
   if (TEST) return;
   S.starKeys = S.starKeys || {};
   if (key && S.starKeys[key]) return;
   if (key) S.starKeys[key] = 1;
-  if ((S.stars || 0) >= STAR_REWARDS.length) return;
-  const id = STAR_REWARDS[S.stars || 0]; S.stars = (S.stars || 0) + 1;
-  if (LOOKS.some(l=>l.id === id)) S.look = id;
-  const inf = starInfo(id);
-  rewards.push({html:inf.html, label:'Neu freigeschaltet!', name:inf.name, big:true});
+  addCoins(bonus || 10);
 }
+function coinReward(n){ return {html:'<svg viewBox="0 0 24 24" width="44" height="44">' + COIN.replace(/^<svg[^>]*>/,'').replace('</svg>','') + '</svg>', label:'Verdient!', name:'+' + n + ' Münzen', big:true}; }
+
+/* Kauf-Dialog */
+function buy(id, name, iconHtml, after){
+  const price = priceOf(id), have = coins();
+  const ov = el('div',{class:'sheet-bg', role:'dialog', 'aria-modal':'true', 'aria-label':name + ' freischalten'});
+  const box = el('div',{class:'sheet'});
+  box.append(el('div',{class:'sheet-ic', html:iconHtml}), el('h3',{text:name}));
+  if (have >= price) {
+    box.append(el('p',{html:'Für <b>' + price + '</b> Münzen freischalten?<br><span class="muted">Du hast ' + have + ' Münzen.</span>'}),
+      el('button',{class:'btn btn-pink', text:'Ja, freischalten', onclick:()=>{ S.owned = S.owned || {}; S.owned[id] = true; S.coins = have - price; ov.remove(); save(); confetti(); after && after(); }}),
+      el('button',{class:'btn btn-ghost', text:'Lieber sparen', onclick:()=>ov.remove()}));
+  } else {
+    box.append(el('p',{html:'Kostet <b>' + price + '</b> Münzen. Dir fehlen noch <b>' + (price - have) + '</b>.<br><span class="muted">Löse Aufgaben, dann kommen die Münzen. Schwierige Aufgaben bringen mehr!</span>'}),
+      el('button',{class:'btn btn-mint', text:'Okay', onclick:()=>ov.remove()}));
+  }
+  ov.addEventListener('click', e=>{ if (e.target === ov) ov.remove(); });
+  ov.append(box); document.body.append(ov); box.querySelector('button').focus();
+}
+// Kachel für ein noch nicht gekauftes Ding: Vorschau, Name und Preis
+function shopItem(id, name, iconHtml, after){
+  const p = priceOf(id), ok = coins() >= p;
+  const b = el('button',{class:'item shop' + (ok ? ' afford' : ''), html:iconHtml});
+  b.append(el('span',{text:name}), el('span',{class:'price', html: COIN + ' ' + p}));
+  b.addEventListener('click', ()=>buy(id, name, iconHtml, after));
+  return b;
+}
+
+/* ================= Anmeldung ================= */
+function showWelcome(){
+  const ov = el('div',{class:'welcome', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'wTitle'});
+  const inp = el('input',{type:'text', id:'wName', maxlength:'20', autocomplete:'off', placeholder:'Dein Vorname'});
+  let pick = 'mary';
+  const figs = el('div',{class:'wfigs'});
+  [['mary','Mary','mary.png'], ['look-o3','Lia','look-o3.webp']].forEach(([id, nm, img])=>{
+    const b = el('button',{class:'wfig', 'aria-pressed':String(id === pick)}, el('img',{src:img, alt:''}), el('span',{text:nm}));
+    b.addEventListener('click', ()=>{ pick = id; $$('.wfig', figs).forEach(x=>x.setAttribute('aria-pressed', String(x === b))); });
+    figs.append(b);
+  });
+  const err = el('div',{class:'small', style:'color:var(--pinkT);font-weight:800;min-height:18px'});
+  const go2 = el('button',{class:'btn btn-pink', text:"Los geht's!"});
+  go2.addEventListener('click', ()=>{
+    const name = inp.value.trim().replace(/\s+/g, ' ');
+    if (!name) { err.textContent = 'Wie heisst du?'; inp.focus(); return; }
+    startProfile(name, pick); ov.remove();
+  });
+  inp.addEventListener('keydown', e=>{ if (e.key === 'Enter') go2.click(); });
+  ov.append(el('div',{class:'wbox'},
+    el('div',{class:'brand', text:'Lernano'}),
+    el('h1',{id:'wTitle', text:'Willkommen! Wer bist du?'}),
+    el('p',{class:'muted', style:'margin:0;font-weight:700', text:'Gib deinen Namen ein und wähle deine Figur. Danach sammelst du mit jeder richtigen Antwort Münzen und schaltest damit frei, was dir gefällt.'}),
+    el('label',{class:'lbl', for:'wName', text:'Dein Name'}), inp, err,
+    el('div',{class:'lbl', text:'Deine Figur'}), figs, go2));
+  document.body.append(ov); setTimeout(()=>inp.focus(), 100);
+}
+// Neue Anmeldung: alles beginnt von vorne. Eigene Themen (von den Eltern) bleiben.
+function startProfile(name, look){
+  try { const old = localStorage.getItem(LS_KEY); if (old) localStorage.setItem(LS_KEY + '-vorher', old); } catch(e){}
+  const keep = S.topics || [], musicOn = S.music;
+  S = normalize({});
+  S.topics = keep; S.music = musicOn;
+  S.profile = {name, id:Date.now().toString(36), since:Date.now()};
+  S.startLook = look; S.look = look; S.coins = 0; S.owned = {}; S.stars = 0; S.starKeys = {};
+  save(); renderPets.last = null; go('home');
+}
+function userName(){ return (S.profile && S.profile.name) || 'du'; }
+
 const STEP_INFO = [
   null,
   {name:'Aussprechen', d:'Hör zu und sprich jedes Wort nach'},
@@ -582,13 +702,14 @@ function itemById(id){ return allItems().find(t=>t.id===id); }
 function itemsOf(subj){ return allItems().filter(t=>subjectOf(t)===subj); }
 function passedCount(){ return (S.passed||[]).length; }
 let TEST = null;   // Testmodus: alles offen, nichts wird gespeichert
-function unlockedCount(){ if (TEST) return REWARDS.length; return Math.max(0, Math.min(REWARDS.length, passedCount() - 1)); }
-function isUnlocked(id){ const i = REWARDS.findIndex(r=>r.id===id); return i>-1 && i < unlockedCount(); }
+function unlockedCount(){ return REWARDS.filter(r=>owns(r.id)).length; }
+function isUnlocked(id){ return owns(id); }
 function needFor(id){ const i = REWARDS.findIndex(r=>r.id===id); return (i+2) - passedCount(); }
 function levelName(){ return (LEVELS.find(l=>l[0]===S.level)||LEVELS[0])[1]; }
-function landCount(){ if (TEST) return LAND_ITEMS.length; return Math.min(S.land||0, LAND_ITEMS.length); }
-function accCount(){ if (TEST) return ACC.length; return Math.min(S.acc||0, ACC.length); }
-function accUnlocked(id){ return ACC.findIndex(a=>a.id===id) < accCount(); }
+function landOwned(){ return LAND_ITEMS.filter(it=>owns('land:' + it.id)); }
+function landCount(){ return landOwned().length; }
+function accCount(){ return ACC.filter(a=>owns(a.id)).length; }
+function accUnlocked(id){ return owns(id); }
 
 /* ================= Speichern ================= */
 const LS_KEY = 'lernano-state-v3';
@@ -607,6 +728,8 @@ function normalize(x){
   }
   if (!s.room || typeof s.room !== 'object') s.room = {};
   if (!Array.isArray(s.roomSeen)) s.roomSeen = [];
+  if (!s.owned || typeof s.owned !== 'object') s.owned = {};
+  s.coins = Number(s.coins) || 0;
   return s;
 }
 function loadLocal(){
@@ -618,7 +741,7 @@ function loadLocal(){
   } catch(e){}
 }
 function seenNow(){
-  return {w: REWARDS.filter(r=>r.type==='item' && isUnlocked(r.id)).length + LOOKS.filter(l=>l.id !== 'mary' && starUnlocked(l.id)).length,
+  return {w: REWARDS.filter(r=>r.type==='item' && isUnlocked(r.id)).length + LOOKS.filter(l=>l.id !== 'mary' && l.id !== S.startLook && starUnlocked(l.id)).length,
           r: ROOM_ITEMS.filter(it=>starUnlocked(it.id)).length,
           p: REWARDS.filter(r=>r.type==='pet' && isUnlocked(r.id)).length + accCount(),
           l: landCount()};
@@ -647,6 +770,11 @@ async function initDb(){
     const snap = await Promise.race([dbRef.get(), new Promise((_,rej)=>setTimeout(()=>rej('timeout'),10000))]);
     if (snap.exists) {
       const r = normalize(JSON.parse(JSON.stringify(snap.data()||{})));
+      const rid = r.profile && r.profile.id, lid = S.profile && S.profile.id;
+      if (lid && rid !== lid) { save(); return; }                         // neue Anmeldung auf diesem Gerät gilt
+      if (!lid && rid) { S = r; save(); $$('.welcome').forEach(w=>w.remove()); renderAll(); return; }
+      if (!lid && !rid) return;                                           // noch niemand angemeldet
+      r.coins = Math.max(r.coins, S.coins); r.owned = Object.assign({}, r.owned, S.owned);
       r.passed = Array.from(new Set(r.passed.concat(S.passed)));
       const ids = new Set(r.topics.map(t=>t.id)); S.topics.forEach(t=>{ if (!ids.has(t.id)) r.topics.push(t); });
       r.land = Math.max(r.land, S.land); r.acc = Math.max(r.acc, S.acc);
@@ -697,6 +825,7 @@ function go(name){
   $$('nav.tabs button').forEach(b=>{ if (b.dataset.tab === TAB_OF[name]) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   ({home:renderHome, subject:renderSubject, wardrobe:renderWardrobe, pets:renderPets, land:renderLand, parents:renderParents, room:renderRoom}[name] || (()=>{}))();
   if (name === 'wardrobe' || name === 'pets' || name === 'land' || name === 'room') { markSeen({wardrobe:'w', pets:'p', land:'l', room:'r'}[name]); save(); }
+  $$('.coinslot').forEach(c=>{ c.textContent = ''; c.append(coinPill()); });
   updateDots();
   window.scrollTo(0,0);
 }
@@ -715,14 +844,16 @@ document.addEventListener('click', e=>{
 /* ================= Start ================= */
 function renderHome(){
   renderFigure('homeStage', 272);
-  const n = unlockedCount(), p = passedCount();
+  $('#homeName').textContent = userName() + '!';
   const txt = $('#progText'); txt.textContent = '';
+  // günstigstes noch nicht gekauftes Ding
+  const cands = REWARDS.map(r=>r.id).concat(LOOKS.map(l=>l.id), ROOM_ITEMS.map(r=>r.id), ACC.map(a=>a.id), LAND_ITEMS.filter(x=>x.id !== 'all').map(x=>'land:' + x.id)).filter(id=>!owns(id));
   let pct;
-  if (n >= REWARDS.length) { txt.textContent = 'Alles für Mary freigeschaltet – du bist ein Profi!'; pct = 100; }
+  if (TEST || !cands.length) { txt.append(coinPill(), ' Alles freigeschaltet – du bist ein Profi!'); pct = 100; }
   else {
-    const need = (n + 2) - p, span = n === 0 ? 2 : 1;
-    pct = Math.round(100 * (span - need) / span);
-    txt.append('Noch ', el('b', {style:'color:var(--mint)', text: plural(need,'Thema','Themen')}), ' (z. B. NMG, Chemie, M&I, Kantone) bis zur geheimen Belohnung');
+    const cheapest = Math.min(...cands.map(priceOf));
+    pct = Math.min(100, Math.round(100 * coins() / cheapest));
+    txt.append(coinPill(), coins() >= cheapest ? ' Du kannst dir etwas Neues holen! Schau in Garderobe, Haustier, Landschaft oder Zimmer.' : ' Noch ' + (cheapest - coins()) + ' Münzen bis zur nächsten Belohnung.');
   }
   $('#progBar').style.width = pct + '%';
   $('#progBarWrap').setAttribute('aria-valuenow', pct);
@@ -851,6 +982,7 @@ function startQuiz(topic, part, fresh){
   if (part == null) part = nextPart(topic, topic.questions.length);
   const [a, b] = ranges[part], qs = topic.questions.slice(a, b), n = qs.length;
   const key = topic.id + '#q' + part, saved = S.progress[key];
+  RUN.coins = 0;
   quiz = {key, topicId:topic.id, part, nParts:ranges.length, title:topic.title, qs, queue:[...Array(n).keys()], attempts:Array(n).fill(0), repeats:Array(n).fill(0), solved:Array(n).fill(false), firstRight:0, cur:null, rated:true};
   let resumed = false;
   if (!fresh && saved && saved.n === n && hasProgress(key)) {
@@ -892,6 +1024,7 @@ function rateQuiz(right){
     if (quiz.attempts[i] === 1) quiz.firstRight++;
     quiz.solved[i] = true;
     box.append(fbCard(true, praise(), ['Weiter geht\'s!']));
+    if (quiz.attempts[i] === 1) { const c = topicCoins(itemById(quiz.topicId)); addCoins(c); box.append(coinToast(c)); save(); }
   } else {
     let again = false;
     if (quiz.repeats[i] < 2) { quiz.repeats[i]++; quiz.queue.splice(Math.min(quiz.queue.length, 2), 0, i); again = true; }
@@ -927,9 +1060,9 @@ function finishQuiz(){
   if (after > before) {
     const r = REWARDS[after-1];
     if (r.type === 'item') S.equipped[r.id] = true; else S.pet = r.id;
-    rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'});
+    rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name});
   }
-  if (partOk) giveStar(id + '#' + part, rewards);
+  if (partOk) giveStar(id + '#' + part, rewards, 10);
   save();
   const other = partsDone(t, t.questions.length).indexOf(false);
   let title, text, buttons;
@@ -944,10 +1077,7 @@ function finishQuiz(){
     buttons = [{label:'Weiter mit Teil ' + (other+1), cls:'btn-pink', fn:()=>startQuiz(t, other)}, back];
   } else {
     title = nP > 1 ? 'Thema geschafft!' : 'Geschafft!';
-    if (!firstTime) text = 'Super wiederholt! Dieses Thema hattest du schon geschafft. Neue Belohnungen gibt es für neue Themen.';
-    else if (rewards.length) text = 'Du hast «' + t.title + '» geschafft!';
-    else if (unlockedCount() >= REWARDS.length) text = 'Geschafft – und für Mary ist schon alles freigeschaltet!';
-    else text = 'Du hast «' + t.title + '» geschafft! Noch ' + plural((unlockedCount()+2)-passedCount(),'Thema','Themen') + ' bis zur nächsten Belohnung.';
+    text = firstTime ? 'Du hast «' + t.title + '» geschafft! Deine Münzen kannst du jetzt ausgeben.' : 'Super wiederholt! Auch beim Wiederholen gibt es Münzen für richtige Antworten.';
     buttons = [back];
   }
   showResult({title, score, text, rewards, buttons});
@@ -960,7 +1090,9 @@ function showResult({title, score, text, rewards, buttons}){
   $('#rText').textContent = text;
   const rb = $('#rReward'); rb.textContent='';
   const card = r => el('div',{class:'reward'}, el('span',{class:'ic', html:r.html}), el('div',{}, el('div',{style:'font-size:13px;font-weight:800;color:var(--pinkT)', text:r.label}), el('div',{style:"font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;line-height:1.15", text:r.name})));
-  const bigs = (rewards||[]).filter(r=>r.big), small = (rewards||[]).filter(r=>!r.big);
+  rewards = (rewards || []).slice();
+  if (RUN.coins > 0) { rewards.unshift(coinReward(RUN.coins)); RUN.coins = 0; }
+  const bigs = rewards.filter(r=>r.big), small = rewards.filter(r=>!r.big);
   bigs.forEach(r=>rb.append(card(r)));
   if (small.length > 2) {
     const last = small[small.length-1], names = small.map(r=>r.name);
@@ -988,15 +1120,34 @@ const tts = {
       const u = new SpeechSynthesisUtterance(String(text).replace(/[()\[\]]/g,' '));
       const code = lang === 'fr' ? 'fr' : 'en';
       u.lang = code === 'fr' ? 'fr-FR' : 'en-GB';
-      const vs = speechSynthesis.getVoices();
-      const v = vs.find(x=>x.lang && x.lang.toLowerCase().replace('_','-') === u.lang.toLowerCase()) || vs.find(x=>x.lang && x.lang.toLowerCase().startsWith(code));
-      if (v) u.voice = v;
+      const v = this.voice(code, u.lang);
+      if (v) { u.voice = v; u.lang = v.lang; }
+      // Nur Frauenstimmen: falls das Gerät keine hat, die Stimme wenigstens heller machen
+      u.pitch = v && this.isMale(v) ? 1.3 : 1;
       u.rate = slow ? 0.55 : 0.9;
       speechSynthesis.speak(u);
     } catch(e){}
+  },
+  FEMALE: /\b(samantha|ava|allison|susan|zoe|nicky|karen|moira|tessa|fiona|victoria|kate|serena|stephanie|martha|catherine|veena|joelle|evelyn|siri female|audrey|aur[ée]lie|marie|am[ée]lie|virginie|chantal|julie|c[ée]line|ellen|hortense|denise|sonia|libby|maisie|jenny|aria|michelle|emma|sara|female|femme|woman)\b/i,
+  MALE: /\b(daniel|arthur|oliver|thomas|fred|alex|aaron|gordon|lee|rishi|tom|nicolas|reed|rocko|eddy|grandpa|jacques|albert|ralph|junior|bruce|paul|guy|henri|claude|ryan|george|male|homme|man)\b/i,
+  NOVELTY: /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bells|boing|bubbles|cellos|wobble|organ|zarvox|whisper|trinoids|bad news|good news|jester|superstar|bahh|albert|hysterical)\b/i,
+  isMale(v){ return this.MALE.test(v.name) && !this.FEMALE.test(v.name); },
+  voice(code, want){
+    const vs = (speechSynthesis.getVoices() || []).filter(x=>x.lang && x.lang.toLowerCase().replace('_','-').startsWith(code));
+    let best = null, bs = -1e9;
+    vs.forEach(v=>{
+      let sc = 0;
+      if (this.FEMALE.test(v.name) && !this.NOVELTY.test(v.name)) sc += 100;
+      else if (this.isMale(v) || this.NOVELTY.test(v.name)) sc -= 100;
+      if (v.lang.toLowerCase().replace('_','-') === want.toLowerCase()) sc += 10;
+      if (/enhanced|premium|natural/i.test(v.name)) sc += 5;
+      if (v.localService) sc += 2;
+      if (sc > bs) { bs = sc; best = v; }
+    });
+    return best;
   }
 };
-if (tts.ok) { try { speechSynthesis.getVoices(); } catch(e){} }
+if (tts.ok) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', ()=>speechSynthesis.getVoices()); } catch(e){} }
 
 /* ================= Antworten prüfen ================= */
 function stripParens(s){ return String(s||'').replace(/\([^)]*\)/g,' ').replace(/\[[^\]]*\]/g,' '); }
@@ -1063,6 +1214,7 @@ function awardAcc(){
   return r;
 }
 function landIcon(n){ return landItemIcon(n); }
+function coinToast(n){ return el('div',{class:'toast cointoast'}, el('span',{class:'ic', html:COIN}), el('div',{style:"font-family:'Baloo 2',sans-serif;font-size:18px", text:'+' + n + (n === 1 ? ' Münze' : ' Münzen')})); }
 function toast(r){ return el('div',{class:'toast'}, el('span',{class:'ic', html:r.html}), el('div',{}, el('div',{style:'font-size:12px;color:var(--yellow)', text:r.label}), el('div',{style:"font-family:'Baloo 2',sans-serif;font-size:18px", text:r.name}))); }
 
 /* ================= Voci ================= */
@@ -1088,6 +1240,7 @@ function openVoci(id){
 let sess = null;
 function newSession(kind, item, list, step, key, part, nParts){
   const n = list.length;
+  RUN.coins = 0;
   return {kind, item, step, key, part, nParts, list, queue:[...Array(n).keys()], attempts:Array(n).fill(0), solved:Array(n).fill(false), firstRight:0, cur:null, gained:[], locked:false, rated:true};
 }
 function resumeSess(onRestart, fresh, shuffle){
@@ -1245,8 +1398,7 @@ function ratePrac(right, info){
     if (sess.attempts[i] === 1) sess.firstRight++;
     sess.solved[i] = true;
     fb.append(fbCard(true, praise(), [info && info.extra]));
-    const r = sess.kind === 'math' ? awardAcc() : sess.kind === 'voci' ? awardLand() : null;
-    if (r) { sess.gained.push(r); fb.append(toast(r)); }
+    if (sess.attempts[i] === 1) { const c = coinsForAnswer(); addCoins(c); fb.append(coinToast(c)); }
     save();
   } else {
     sess.queue.splice(Math.min(sess.queue.length, 2), 0, i);
@@ -1271,9 +1423,9 @@ function finishPrac(){
     if (unlockedCount() > before) {
       const r = REWARDS[unlockedCount()-1];
       if (r.type === 'item') S.equipped[r.id] = true; else S.pet = r.id;
-      rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'});
+      rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name});
     }
-    if (partOk) giveStar(t.id + '#' + part, rewards);
+    if (partOk) giveStar(t.id + '#' + part, rewards, 10);
     save();
     const other = partsDone(t, t.pairs.length).indexOf(false);
     const back = {label:'Zurück zu ' + SUBJECTS[curSubject].name, cls:'btn-mint', fn:()=>go('subject')};
@@ -1281,11 +1433,11 @@ function finishPrac(){
       buttons:[{label:'Nochmal', cls:'btn-pink', fn:()=>startPairs(t, part, true)}, {label:'Lernliste ansehen', cls:'btn-ghost', fn:()=>openRead(t.id)}, back]});
     if (other >= 0) return showResult({title:'Teil ' + (part+1) + ' geschafft!', score, text:'Jetzt noch ' + (nP - partsDone(t, t.pairs.length).filter(Boolean).length === 1 ? 'Teil ' + (other+1) : 'die anderen Teile') + ', dann ist «' + t.title + '» geschafft.', rewards,
       buttons:[{label:'Weiter mit Teil ' + (other+1), cls:'btn-pink', fn:()=>startPairs(t, other)}, back]});
-    return showResult({title:'Liste geschafft!', score, text: firstTime ? 'Du kennst jetzt «' + t.title + '». Super!' : 'Super wiederholt! Neue Belohnungen gibt es für neue Themen.', rewards, buttons:[back]});
+    return showResult({title:'Liste geschafft!', score, text: firstTime ? 'Du kennst jetzt «' + t.title + '». Super!' : 'Super wiederholt! Auch beim Wiederholen gibt es Münzen.', rewards, buttons:[back]});
   }
   if (sess.kind === 'voci') {
     S.voci[t.id] = Object.assign({}, S.voci[t.id], {['s'+step]: true});
-    const extra = []; giveStar(t.id + '#s' + step, extra);
+    const extra = []; giveStar(t.id + '#s' + step, extra, [0, 5, 10, 10][step]);
     save();
     const last = step === 3;
     showResult({title: last ? 'Voci geschafft!' : 'Schritt ' + step + ' geschafft!', score,
@@ -1294,20 +1446,20 @@ function finishPrac(){
       buttons: (last ? [] : [{label:'Weiter zu Schritt ' + (step+1), cls:'btn-pink', fn:()=>startVoci(t, step+1)}])
         .concat([{label:'Meine Landschaft ansehen', cls:'btn-ghost', fn:()=>go('land')}, {label:'Zurück zum Voci', cls:'btn-mint', fn:()=>openVoci(t.id)}])});
   } else if (t.trainer) {
-    const extra = []; if (score >= PART_PASS) giveStar(null, extra);
+    const extra = []; if (score >= PART_PASS) giveStar(null, extra, [3, 5, 8, 12][(S.mt && S.mt.level || 2) - 1]);
     save();
     showResult({title: score >= PASS ? 'Super gerechnet!' : 'Runde geschafft!', score,
-      text:'Alle ' + n + ' Rechnungen gelöst. ' + (sess.gained.length ? 'Dein Haustier hat neue Accessoires.' : (accCount() >= ACC.length ? 'Dein Haustier hat schon alle Accessoires.' : '')),
+      text:'Alle ' + n + ' Rechnungen gelöst. ' + 'Deine Münzen kannst du im Haustier-Bereich oder anderswo ausgeben.',
       rewards: extra.concat(sess.gained),
       buttons:[{label:'Neue Runde', cls:'btn-pink', fn:startTrainer}, {label:'Andere Auswahl', cls:'btn-mint', fn:()=>go('subject')}]});
   } else {
     const d = (S.parts[t.id] || []).slice(); d[part] = true; S.parts[t.id] = d;
-    const extra = []; giveStar(t.id + '#' + part, extra);
+    const extra = []; giveStar(t.id + '#' + part, extra, 10);
     S.best[t.id] = Math.max(S.best[t.id] || 0, score); save();
     const other = partsDone(t, t.tasks.length).indexOf(false);
     const btns = other >= 0 ? [{label:'Weiter mit Teil ' + (other+1), cls:'btn-pink', fn:()=>startMath(t, other)}] : [{label:'Nochmal rechnen', cls:'btn-pink', fn:()=>startMath(t, part, true)}];
     showResult({title: other >= 0 ? 'Teil ' + (part+1) + ' geschafft!' : (score >= PASS ? 'Super gerechnet!' : 'Geschafft!'), score,
-      text: (other >= 0 ? 'Jetzt noch Teil ' + (other+1) + '. ' : 'Alle Rechnungen gelöst! ') + (sess.gained.length ? 'Dein Haustier hat neue Accessoires.' : (accCount() >= ACC.length ? 'Dein Haustier hat schon alle Accessoires.' : '')),
+      text: (other >= 0 ? 'Jetzt noch Teil ' + (other+1) + '. ' : 'Alle Rechnungen gelöst! ') + 'Deine Münzen kannst du im Haustier-Bereich oder anderswo ausgeben.',
       rewards: sess.gained,
       buttons: btns.concat([{label:'Haustier ansehen', cls:'btn-ghost', fn:()=>go('pets')}, {label:'Zurück zu Mathe', cls:'btn-mint', fn:()=>go('subject')}])});
   }
@@ -1328,15 +1480,16 @@ function renderWardrobe(){
   renderFigure('wardStage', 270);
   const lg = $('#lookGrid'); lg.textContent = '';
   LOOKS.forEach(L=>{
-    const open = L.id === 'mary' || starUnlocked(L.id);
-    const b = el('button',{class:'look' + (open ? '' : ' locked'), 'aria-pressed':String(curLook().id === L.id)}); b.disabled = !open;
-    b.append(el('img',{src:L.img, alt:''}), el('span',{text: open ? L.name : 'noch ' + plural(STAR_REWARDS.indexOf(L.id) + 1 - starsCount(), 'Teil', 'Teile')}));
+    const open = owns(L.id);
+    const b = el('button',{class:'look' + (open ? '' : ' locked'), 'aria-pressed':String(curLook().id === L.id)});
+    b.append(el('img',{src:L.img, alt:''}), el('span',{text:L.name}));
     if (open) b.addEventListener('click', ()=>{ S.look = L.id; save(); renderWardrobe(); });
+    else { b.append(el('span',{class:'price', html:COIN + ' ' + priceOf(L.id)})); b.addEventListener('click', ()=>buy(L.id, L.name, '<img src="' + L.img + '" alt="" style="height:120px">', ()=>{ S.look = L.id; save(); renderWardrobe(); })); }
     lg.append(b);
   });
   const g = $('#itemGrid'); g.textContent='';
   REWARDS.filter(r=>r.type==='item').forEach(r=>{
-    if (!isUnlocked(r.id)) return g.append(lockedItem('noch ' + plural(needFor(r.id),'Thema','Themen')));
+    if (!owns(r.id)) return g.append(shopItem(r.id, r.name, maryRewardIcon(r.id), ()=>{ S.equipped[r.id] = true; save(); renderWardrobe(); }));
     const b = el('button',{class:'item', 'aria-pressed':String(!!S.equipped[r.id]), html:maryRewardIcon(r.id)}); b.append(el('span',{text:r.name}));
     b.addEventListener('click', ()=>{ S.equipped[r.id] = !S.equipped[r.id]; save(); renderWardrobe(); });
     g.append(b);
@@ -1350,12 +1503,12 @@ function renderPets(){
     box.innerHTML = '<svg viewBox="-12 -16 164 172" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + '">' + petSVG(S.pet, 0, 0, {intro, acc:S.accEq}) + '</svg>';
     calmMotion(box);
   } else {
-    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG, Deutsch, Chemie, M&I oder Kantone. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
+    box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – unten kannst du dir mit deinen Münzen eines aussuchen.'}));
   }
   $('#accCount').textContent = '(' + accCount() + ' von ' + ACC.length + ')';
   const g = $('#accGrid'); g.textContent='';
   ACC.forEach((a,i)=>{
-    if (!accUnlocked(a.id)) return g.append(lockedItem('noch ' + plural(i+1-(S.acc||0),'Rechnung','Rechnungen')));
+    if (!owns(a.id)) return g.append(shopItem(a.id, a.name, accIcon(a.id), ()=>{ S.accEq[a.slot] = a.id; save(); renderPets(); }));
     const on = S.accEq[a.slot] === a.id;
     const b = el('button',{class:'item', 'aria-pressed':String(on), html:accIcon(a.id)}); b.append(el('span',{text:a.name}));
     b.addEventListener('click', ()=>{ if (S.accEq[a.slot] === a.id) delete S.accEq[a.slot]; else S.accEq[a.slot] = a.id; save(); renderPets(); });
@@ -1363,7 +1516,7 @@ function renderPets(){
   });
   const pg = $('#petGrid'); pg.textContent='';
   REWARDS.filter(r=>r.type==='pet').forEach(r=>{
-    if (!isUnlocked(r.id)) return pg.append(lockedItem('noch ' + plural(needFor(r.id),'Thema','Themen')));
+    if (!owns(r.id)) return pg.append(shopItem(r.id, r.name, maryRewardIcon(r.id), ()=>{ S.pet = r.id; save(); renderPets(); }));
     const b = el('button',{class:'item', 'aria-pressed':String(S.pet===r.id), html:maryRewardIcon(r.id)}); b.append(el('span',{text:r.name}));
     b.addEventListener('click', ()=>{ S.pet = S.pet===r.id ? null : r.id; save(); renderPets(); });
     pg.append(b);
@@ -1380,11 +1533,11 @@ function renderRoom(){
   calmMotion(box);
   const n = ROOM_ITEMS.filter(it=>starUnlocked(it.id)).length;
   $('#roomCount').textContent = '(' + n + ' von ' + ROOM_ITEMS.length + ')';
-  $('#roomHint').textContent = n ? (roomSel ? roomItem(roomSel).name + ' ausgewählt – ziehen zum Verschieben.' : 'Ziehe die Möbel an ihren Platz. Antippen wählt aus.') : 'Noch leer – schaffe einen Teil, dann kommt das erste Möbelstück!';
+  $('#roomHint').textContent = n ? (roomSel ? roomItem(roomSel).name + ' ausgewählt – ziehen zum Verschieben.' : 'Ziehe die Möbel an ihren Platz. Antippen wählt aus.') : 'Noch leer – hol dir unten mit deinen Münzen das erste Möbelstück!';
   $('#roomRemove').hidden = !roomSel;
   const g = $('#roomGrid'); g.textContent = '';
   ROOM_ITEMS.forEach(it=>{
-    if (!starUnlocked(it.id)) return g.append(lockedItem('noch ' + plural(STAR_REWARDS.indexOf(it.id) + 1 - starsCount(), 'Teil', 'Teile')));
+    if (!owns(it.id)) return g.append(shopItem(it.id, it.name, roomIcon(it.id), ()=>renderRoom()));
     const on = !!S.room[it.id];
     const b = el('button',{class:'item', 'aria-pressed':String(on), html:roomIcon(it.id)}); b.append(el('span',{text:it.name}));
     b.addEventListener('click', ()=>{ if (S.room[it.id]) { delete S.room[it.id]; if (roomSel === it.id) roomSel = null; } else { const [x, y] = roomDefaultPos(it.id); S.room[it.id] = {x, y}; roomSel = it.id; } save(); renderRoom(); });
@@ -1415,19 +1568,23 @@ function renderRoom(){
 })();
 
 function renderLand(){
-  const n = landCount();
-  $('#landBox').innerHTML = landscapeSVG(n);
-  $('#landInfo').textContent = n >= LAND_ITEMS.length ? 'Der Nebel ist weg – dein Alpstein-Panorama ist komplett!' : n + ' von ' + LAND_ITEMS.length + ' Stellen sind sichtbar. Jede richtige Voci-Antwort (Englisch oder Französisch) lässt den Nebel an einer neuen Stelle verschwinden.';
-  const g = $('#landGrid'); g.textContent=''; g.className = 'tags';
-  LAND_ITEMS.slice(0, n).forEach(it=>g.append(el('span',{class:'tag', text:it.name})));
-  if (n < LAND_ITEMS.length) g.append(el('span',{class:'tag next', text:'Nächstes: geheim – noch 1 richtige Antwort'}));
+  const on = landOwned(), n = on.length;
+  $('#landBox').innerHTML = landscapeSVG(on);
+  const full = on.some(it=>it.id === 'all');
+  $('#landInfo').textContent = full || n >= LAND_ITEMS.length ? 'Der Nebel ist weg – dein Alpstein-Panorama ist komplett!' : n + ' von ' + LAND_ITEMS.length + ' Stellen sind sichtbar. Such dir aus, wo der Nebel als Nächstes verschwinden soll.';
+  const g = $('#landGrid'); g.textContent=''; g.className = 'grid3';
+  LAND_ITEMS.forEach((it, i)=>{
+    if (owns('land:' + it.id)) { const b = el('div',{class:'item', 'aria-pressed':'true', html:landItemIcon(i+1)}); b.append(el('span',{text:it.name})); return g.append(b); }
+    if (it.id === 'all' && LAND_ITEMS.some(x=>x.id !== 'all' && !owns('land:' + x.id))) return;   // Panorama erst am Schluss
+    g.append(shopItem('land:' + it.id, it.name, landItemIcon(i+1), ()=>renderLand()));
+  });
 }
 
 /* Landschaft gross ansehen: antippen öffnet, mit zwei Fingern zoomen, ziehen zum Verschieben */
 function openLandViewer(){
   const ov = el('div',{class:'lview', role:'dialog', 'aria-modal':'true', 'aria-label':'Landschaft gross'});
   const stage = el('div',{class:'lv-stage'});
-  const inner = el('div',{class:'lv-inner', html:landscapeSVG(landCount())});
+  const inner = el('div',{class:'lv-inner', html:landscapeSVG(landOwned())});
   stage.append(inner); ov.append(stage);
   const hint = el('div',{class:'lv-hint', text:'Mit zwei Fingern zoomen · doppelt tippen · ziehen zum Verschieben'});
   const close = el('button',{class:'lv-btn lv-close', 'aria-label':'Schliessen', text:'×'});
@@ -1817,7 +1974,7 @@ $('#bkLoad').addEventListener('click', ()=>{
   box.append(el('div',{class:'card'}, el('div',{style:'font-weight:800', text:'Im Code gefunden: ' + summary + '.'}), el('p',{style:'margin:6px 0 0;font-weight:700', class:'muted', text:'Der jetzige Stand auf diesem Gerät wird dabei ersetzt.'})),
     el('button',{class:'btn btn-pink', text:'Ja, wiederherstellen', onclick:()=>{
       S = data; save(); $('#bkIn').value = ''; box.textContent = '';
-      box.append(el('div',{class:'fb good'}, el('span',{class:'dot', html:CHECK}), el('div',{}, el('h3',{text:'Wiederhergestellt!'}), el('p',{text:'Willkommen zurück, Mary!'}))));
+      box.append(el('div',{class:'fb good'}, el('span',{class:'dot', html:CHECK}), el('div',{}, el('h3',{text:'Wiederhergestellt!'}), el('p',{text:'Willkommen zurück, ' + userName() + '!'}))));
     }}));
 });
 
@@ -1827,6 +1984,7 @@ function renderAll(){
   if (['home','wardrobe','pets','land'].includes(name)) go(name);
 }
 loadLocal();
+if (!S.profile) showWelcome();
 if (!(window.claude && typeof claude.use === 'function')) { const pl = $('#parentLink'); if (pl) pl.hidden = true; }
 
 /* ================= Testbereich ================= */
@@ -1836,7 +1994,7 @@ function enterTest(){
   const w = $('#testWins'); w.textContent = '';
   REWARDS.filter(r=>r.type==='pet').forEach(r=>w.append(el('button',{class:'btn btn-pink', text:r.name, onclick:()=>{
     S.pet = r.id;
-    showResult({title:'Super gemacht!', score:1, text:'So sieht es aus, wenn Mary ein Haustier gewinnt.', rewards:[{html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'}],
+    showResult({title:'Super gemacht!', score:1, text:'So sieht es aus, wenn man ein Haustier freischaltet.', rewards:[{html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name}],
       buttons:[{cls:'btn-mint', label:'Zurück zum Testbereich', fn:()=>go('test')}]});
   }})));
   const sj = $('#testSubj'); sj.textContent = '';
@@ -1850,6 +2008,14 @@ function exitTest(){
 }
 $('#testLink').addEventListener('click', enterTest);
 $('#testExit').addEventListener('click', exitTest);
+$('#newLogin').addEventListener('click', ()=>{
+  const ov = el('div',{class:'sheet-bg', role:'dialog', 'aria-modal':'true'});
+  ov.append(el('div',{class:'sheet'}, el('h3',{text:'Neu anmelden?'}),
+    el('p',{text:'Name, Münzen und alles Freigeschaltete werden zurückgesetzt. Danach beginnt alles von vorne. Eigene Themen von den Eltern bleiben.'}),
+    el('button',{class:'btn btn-pink', text:'Ja, neu anmelden', onclick:()=>{ ov.remove(); exitTest(); showWelcome(); }}),
+    el('button',{class:'btn btn-ghost', text:'Abbrechen', onclick:()=>ov.remove()})));
+  document.body.append(ov);
+});
 $('#testBarExit').addEventListener('click', exitTest);
 $('#testBarMenu').addEventListener('click', ()=>go('test'));
 
