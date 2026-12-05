@@ -108,10 +108,49 @@ ${anim.blink(85, 64, `<ellipse cx="85" cy="64" rx="6.2" ry="7" fill="url(#${u}ey
 <ellipse cx="48" cy="76" rx="5" ry="2.6" fill="#F7A9B8" opacity="0.4"/><ellipse cx="92" cy="76" rx="5" ry="2.6" fill="#F7A9B8" opacity="0.4"/>`;
 }
 
-const PET_DRAW = {cat: catSVG, dog: dogSVG, bunny: bunnySVG};
-// Haustier als Gruppe an Position (x,y)
-function petSVG(pet, x=0, y=0){ const u = artUid(); return `<g transform="translate(${x} ${y})">${PET_DRAW[pet](u)}</g>`; }
-
+/* =================== FOTO-HAUSTIERE (Ebenen + Animation) =================== */
+// Jedes Tier besteht aus Foto-Ebenen: Körper, Kopf, Schwanz und zwei Augenlidern.
+const PHOTO_PETS = {"koala": {"box": [0.0, 16.7, 140.0, 135.3], "neck": [41.0, 68.8], "tail": null, "lids": [[27.0, 42.1, 7.4, 6.1, 42.8], [46.3, 43.9, 7.4, 6.1, 44.6]]}, "panther": {"box": [0.0, 29.8, 140.0, 122.2], "neck": [21.1, 71.1], "tail": [115.7, 65.8], "lids": [[9.6, 45.7, 6.9, 5.1, 46.4], [22.9, 46.5, 6.9, 5.1, 47.1]]}, "cat": {"box": [0.0, 25.5, 140.0, 126.5], "neck": [25.2, 69.1], "tail": [104.5, 100.3], "lids": [[15.5, 47.5, 7.2, 6.4, 48.1], [27.0, 47.9, 7.2, 6.4, 48.6]]}, "dog": {"box": [0.0, 18.2, 140.0, 133.8], "neck": [29.5, 65.6], "tail": [122.9, 98.0], "lids": [[16.7, 31.8, 7.1, 6.3, 32.4], [30.7, 32.7, 7.1, 6.3, 33.3]]}};
+const PET_MOTION = {
+  koala:   {head:'0;-3.5;-3.5;2.5;2.5;0', headDur:8,  tail:null},
+  panther: {head:'0;3;3;-2;-2;0',        headDur:7,  tail:'0;7;9;-2;-4;0', tailDur:5.5},
+  cat:     {head:'0;-4;-4;2;2;0',        headDur:6.5, tail:'0;4;6;-3;-2;0', tailDur:3.8},
+  dog:     {head:'0;-5;-5;3;3;0',        headDur:5.5, tail:'0;9;-7;9;-7;0', tailDur:1.1}
+};
+const PET_ALIAS = {bunny:'koala'};
+function petKey(pet){ return PHOTO_PETS[pet] ? pet : (PET_ALIAS[pet] || 'cat'); }
+function rotVals(vals, px, py){ return vals.split(';').map(a=>`${a} ${px} ${py}`).join(';'); }
+/* petSVG(pet, x, y, opts)
+   opts.acc   : ausgerüstete Accessoires (S.accEq)
+   opts.intro : beim Erscheinen hüpfen + umdrehen (und erneut beim Antippen)
+   opts.still : ohne Animation (kleine Symbole) */
+function petSVG(pet, x=0, y=0, opts={}){
+  const k = petKey(pet), P = PHOTO_PETS[k], M = PET_MOTION[k], u = artUid();
+  const [bx, by, bw, bh] = P.box, img = n => `pet-${k}-${n}.webp`;
+  const still = !!opts.still;
+  const acc = opts.acc ? petAccParts(k, opts.acc) : {head:'', body:''};
+  const headAnim = still ? '' : `<animateTransform attributeName="transform" type="rotate" values="${rotVals(M.head, P.neck[0], P.neck[1])}" keyTimes="0;0.18;0.42;0.6;0.82;1" dur="${M.headDur}s" repeatCount="indefinite" calcMode="spline" keySplines="${'0.45 0 0.55 1;'.repeat(5).slice(0,-1)}"/>`;
+  const tail = P.tail ? `<g>${still ? '' : `<animateTransform attributeName="transform" type="rotate" values="${rotVals(M.tail, P.tail[0], P.tail[1])}" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="${M.tailDur}s" repeatCount="indefinite" calcMode="spline" keySplines="${'0.45 0 0.55 1;'.repeat(5).slice(0,-1)}"/>`}<image href="${img('tail')}" x="${bx}" y="${by}" width="${bw}" height="${bh}"/></g>` : '';
+  const lids = still ? '' : P.lids.map(([lx, ly, lw, lh, top], i)=>`<g transform="translate(0 ${top})"><g transform="scale(1 0.001)"><animateTransform attributeName="transform" type="scale" values="1 0.001;1 0.001;1 1;1 1;1 0.001;1 0.001" keyTimes="0;0.9;0.925;0.94;0.965;1" dur="${(4.7 + (k.length % 3) * 0.6).toFixed(1)}s" repeatCount="indefinite"/><image href="${img('lid' + i)}" x="${lx}" y="${ly - top}" width="${lw}" height="${lh}"/></g></g>`).join('');
+  const breathe = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1.006 1.014;1 1" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>`;
+  // Hüpfen + Umdrehen beim Erscheinen und beim Antippen
+  const go = `${u}hit.click`, begin = opts.intro ? `0.5s;${go}` : go;
+  const KT = '0;0.08;0.2;0.3;0.62;0.72;0.82;1';
+  const hop = still ? '' : `<animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 -18;0 0;0 0;0 -10;0 0;0 0" keyTimes="${KT}" dur="2.8s" begin="${begin}" calcMode="spline" keySplines="0.3 0 0.7 1;0.2 0.7 0.4 1;0.6 0 0.8 0.5;0 0 1 1;0.2 0.7 0.4 1;0.6 0 0.8 0.5;0 0 1 1"/>`;
+  const flip = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1 1;-1 1;-1 1;-1 1;1 1;1 1;1 1" keyTimes="${KT}" dur="2.8s" begin="${begin}" calcMode="spline" keySplines="0 0 1 1;0.5 0 0.5 1;0 0 1 1;0 0 1 1;0.5 0 0.5 1;0 0 1 1;0 0 1 1"/>`;
+  const squash = still ? '' : `<animateTransform attributeName="transform" type="scale" values="1 1;1.04 0.94;0.97 1.04;1.05 0.93;1 1;0.98 1.03;1.03 0.96;1 1" keyTimes="${KT}" dur="2.8s" begin="${begin}"/>`;
+  const shadowAnim = still ? '' : `<animate attributeName="rx" values="56;58;40;58;56;46;56;56" keyTimes="${KT}" dur="2.8s" begin="${begin}"/><animate attributeName="opacity" values="1;1;0.55;1;1;0.75;1;1" keyTimes="${KT}" dur="2.8s" begin="${begin}"/>`;
+  const cx = 70, ground = by + bh - 1;
+  return `<g transform="translate(${x} ${y})"><defs><radialGradient id="${u}sh0"><stop offset="0" stop-color="#1B1033" stop-opacity="0.42"/><stop offset="1" stop-color="#1B1033" stop-opacity="0"/></radialGradient></defs>`
+    + `<ellipse cx="${cx}" cy="${ground}" rx="56" ry="6.5" fill="url(#${u}sh0)">${shadowAnim}</ellipse>`
+    + `<g id="${u}hit" style="cursor:pointer">${hop ? '' : ''}<g>${hop}`
+    + `<g transform="translate(${cx} ${ground})"><g>${flip}<g>${squash}<g>${breathe}<g transform="translate(${-cx} ${-ground})">`
+    + tail
+    + `<image href="${img('body')}" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>`
+    + acc.body
+    + `<g>${headAnim}<image href="${img('head')}" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>${lids}${acc.head}</g>`
+    + `</g></g></g></g></g></g></g></g>`;
+}
 /* =================== MARYS SCHMUCK (Koordinaten im 585×900-Bild) =================== */
 function metalDefs(u){
   return `<linearGradient id="${u}silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#D9DFE8"/><stop offset="0.6" stop-color="#9AA5B6"/><stop offset="1" stop-color="#E8EDF3"/></linearGradient>
@@ -172,11 +211,7 @@ ${[-28,-20,-12,-4,4,12,20,28].map((x,i)=>`<circle cx="${x}" cy="${5 - Math.cos(x
 function maryItemSVG(id){ const u = artUid(); return `<defs>${metalDefs(u)}</defs>` + MARY_ITEMS[id](u); }
 
 /* =================== HAUSTIER-ACCESSOIRES =================== */
-const PET_ANCHORS = {
-  cat:   {head:[70,31], eyes:[70,60], neck:[70,90], ear:[50,30], ear2:[90,30]},
-  dog:   {head:[70,29], eyes:[70,57], neck:[70,90], ear:[36,44], ear2:[104,44]},
-  bunny: {head:[70,40], eyes:[70,64], neck:[70,93], ear:[57,2],  ear2:[83,2]}
-};
+const PET_ANCHORS = {"koala": {"head": [39.4, 21.3], "eyes": [40.4, 46.0], "neck": [41.0, 68.8], "ear": [13.7, 32.6], "ear2": [64.4, 33.4], "k": 0.87}, "panther": {"head": [19.6, 31.3], "eyes": [19.7, 48.6], "neck": [21.1, 71.1], "ear": [5.4, 34.0], "ear2": [32.7, 35.5], "k": 0.6}, "cat": {"head": [24.8, 35.0], "eyes": [24.8, 50.9], "neck": [25.2, 69.1], "ear": [12.9, 33.6], "ear2": [34.9, 34.3], "k": 0.51}, "dog": {"head": [26.4, 18.5], "eyes": [27.2, 35.3], "neck": [29.5, 65.6], "ear": [8.6, 28.5], "ear2": [44.1, 27.7], "k": 0.63}};
 const ACC = [
   {id:'collar', name:'Lederhalsband', slot:'neck', at:'neck', svg:(x,y,u)=>`<g filter="url(#${u}sh)"><path d="M${x-24} ${y-3} Q${x} ${y+10} ${x+24} ${y-3}" stroke="#5A1E16" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M${x-24} ${y-3} Q${x} ${y+10} ${x+24} ${y-3}" stroke="url(#${u}leather)" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M${x-22} ${y-3.5} Q${x} ${y+8} ${x+22} ${y-3.5}" stroke="#F3B3A4" stroke-width="0.8" fill="none" stroke-dasharray="2 2" opacity="0.8"/><rect x="${x+8}" y="${y-1}" width="7" height="6" rx="1" fill="none" stroke="url(#${u}gold)" stroke-width="1.6"/></g>`},
   {id:'bow', name:'Satinschleife', slot:'ear', at:'ear', svg:(x,y,u)=>`<g transform="translate(${x} ${y}) rotate(-15) scale(.62)" filter="url(#${u}sh)"><path d="M-1 0 C-8 -15 -27 -14 -27 -1 C-27 11 -12 11 -1 2 Z M1 0 C8 -15 27 -14 27 -1 C27 11 12 11 1 2 Z" fill="url(#${u}satin)"/><path d="M-4 -1 C-10 -6 -18 -7 -22 -3 C-17 -5 -10 -3 -4 1 Z M4 -1 C10 -6 18 -7 22 -3 C17 -5 10 -3 4 1 Z" fill="#9C1F57" opacity="0.45"/><path d="M-23 -6 C-19 -11 -12 -11 -8 -8" stroke="#FFE0EE" stroke-width="1.8" fill="none" opacity="0.8" stroke-linecap="round"/><ellipse cy="1" rx="5" ry="6" fill="url(#${u}satin)"/></g>`},
@@ -207,14 +242,22 @@ function accDefs(u){
 }
 // Strickschal nutzt Muster + Schatten (als zwei Ebenen)
 function fixKnit(svg, u){ return svg.replace(new RegExp(`fill="url\\(#${u}knit\\)"`, 'g'), `fill="url(#${u}knitp)"`); }
-function petAccSVG(pet, equipped){
-  const A = PET_ANCHORS[pet]; if (!A || !equipped) return '';
+const ACC_ON_HEAD = {head:1, eyes:1, ear:1, ear2:1};
+function petAccParts(pet, equipped){
+  const A = PET_ANCHORS[petKey(pet)], out = {head:'', body:''};
+  if (!A || !equipped) return out;
   const u = artUid();
   const order = ['scarf','collar','bowtie','bell','bow','flower','partyhat','crown','wizard','sunglasses','heartglasses','glitter'];
   const on = order.filter(id=>Object.values(equipped).includes(id));
-  if (!on.length) return '';
-  return `<defs>${accDefs(u)}</defs>` + on.map(id=>{ const a = ACC.find(x=>x.id===id); const [x,y] = A[a.at]; return fixKnit(a.svg(x,y,u), u); }).join('');
+  if (!on.length) return out;
+  on.forEach(id=>{ const a = ACC.find(x=>x.id===id); const [x,y] = A[a.at];
+    const g = `<g transform="translate(${x} ${y}) scale(${A.k}) translate(${-x} ${-y})">${fixKnit(a.svg(x,y,u), u)}</g>`;
+    if (ACC_ON_HEAD[a.at] && id !== 'glitter') out.head += g; else out.body += g; });
+  out.body = `<defs>${accDefs(u)}</defs>` + out.body;
+  return out;
 }
+// Kompatibilität: Accessoires werden jetzt direkt in petSVG eingebaut
+function petAccSVG(){ return ''; }
 function accIcon(id){
   const a = ACC.find(x=>x.id===id), u = artUid();
   if (id === 'glitter') return `<svg viewBox="-30 -30 60 60" width="44" height="44" aria-hidden="true"><defs>${accDefs(u)}</defs><circle r="20" fill="url(#${u}glow)"/><path d="M-4 -24 C-3 -12 0 -9 12 -8 C0 -7 -3 -4 -4 8 C-5 -4 -8 -7 -20 -8 C-8 -9 -5 -12 -4 -24 Z" fill="#FFFFFF"/><path d="M14 6 C14.6 12 16 13.4 22 14 C16 14.6 14.6 16 14 22 C13.4 16 12 14.6 6 14 C12 13.4 13.4 12 14 6 Z" fill="#FFE7A8"/></svg>`;

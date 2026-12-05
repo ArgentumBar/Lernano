@@ -157,8 +157,8 @@ nav.tabs button[aria-current="page"] svg{transform:scale(1.08)}
 .toast .ic{width:48px;height:48px;border-radius:14px;background:#A8DDFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .scene{border-radius:24px;overflow:hidden;border:3px solid var(--line);line-height:0}
 .scene svg{width:100%;height:auto;display:block}
-.petbox{display:flex;justify-content:center;align-items:center;min-height:220px;border-radius:24px;background:#4E3490}
-.petbox svg{width:200px;height:220px}
+.petbox{display:flex;justify-content:center;align-items:center;min-height:240px;border-radius:24px;background:radial-gradient(120% 80% at 50% 85%,#7A5BC4 0%,#4E3490 60%,#3A2570 100%);overflow:hidden}
+.petbox svg{width:100%;max-width:360px;height:auto;aspect-ratio:164/172;-webkit-tap-highlight-color:transparent}
 .sectionlabel{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;margin-top:6px}
 .wordlist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0!important;list-style:none}
 .wordlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:14px;background:#F6F2FF;color:var(--ink);font-weight:700;font-size:15px}
@@ -428,14 +428,15 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
 /* ================= Grunddaten ================= */
 const REWARDS = [
   {id:'necklace', name:'Diamant-Halskette', type:'item'},
-  {id:'cat',      name:'Kätzchen',          type:'pet'},
+  {id:'cat',      name:'Maine-Coon-Katze',  type:'pet'},
   {id:'clip',     name:'Stern-Haarspangen', type:'item'},
   {id:'bracelet', name:'Herz-Armband',      type:'item'},
   {id:'bow',      name:'Rosa Schleife',     type:'item'},
-  {id:'dog',      name:'Hündchen',          type:'pet'},
+  {id:'dog',      name:'Australian Shepherd', type:'pet'},
   {id:'tiara',    name:'Glitzer-Krönchen',  type:'item'},
-  {id:'bunny',    name:'Häschen',           type:'pet'},
-  {id:'sparkles', name:'Glitzer-Aura',      type:'item'}
+  {id:'koala',    name:'Koala',             type:'pet'},
+  {id:'sparkles', name:'Glitzer-Aura',      type:'item'},
+  {id:'panther',  name:'Schwarzer Panther', type:'pet'}
 ];
 const SUBJECTS = {
   nmg:     {name:'NMG',         kind:'topic', hint:'Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
@@ -447,8 +448,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
-const APP_VERSION = 6;
-const WHATS_NEW = 'Neu: Deine Landschaft ist jetzt ein echtes Alpstein-Foto! Mit jeder richtigen Voci-Antwort verschwindet der Nebel an einer neuen Stelle.';
+const APP_VERSION = 7;
+const WHATS_NEW = 'Neue Haustiere: Koala, Schwarzer Panther, Maine-Coon-Katze und Australian Shepherd – echte Fotos, die atmen, blinzeln, mit dem Schwanz wedeln und sich umdrehen. Tipp das Haustier an, dann hüpft es!';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -492,6 +493,7 @@ function normalize(x){
   ['passed','topics','history'].forEach(k=>{ if (!Array.isArray(s[k])) s[k] = []; });
   ['best','equipped','accEq','voci','parts','progress'].forEach(k=>{ if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
   s.land = Number(s.land)||0; s.acc = Number(s.acc)||0;
+  if (s.pet === 'bunny') s.pet = 'koala';
   return s;
 }
 function loadLocal(){
@@ -539,7 +541,7 @@ async function initDb(){
 }
 
 /* ================= Figur & Haustier ================= */
-function petLayer(pet){ return petSVG(pet, 22, 752) + '<g transform="translate(22 752)">' + petAccSVG(pet, S.accEq) + '</g>'; }
+function petLayer(pet){ return petSVG(pet, 22, 752, {acc:S.accEq}); }
 function figureSVG(){
   let inner = '';
   for (const id of ITEM_ORDER) if (S.equipped[id] && isUnlocked(id)) inner += maryItemSVG(id);
@@ -779,7 +781,7 @@ function finishQuiz(){
   if (after > before) {
     const r = REWARDS[after-1];
     if (r.type === 'item') S.equipped[r.id] = true; else S.pet = r.id;
-    rewards.push({html:maryRewardIcon(r.id), label:'Gewonnen!', name:r.name + ' für Mary'});
+    rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'});
   }
   save();
   const other = partsDone(t, t.questions.length).indexOf(false);
@@ -1119,7 +1121,7 @@ function finishPrac(){
     if (unlockedCount() > before) {
       const r = REWARDS[unlockedCount()-1];
       if (r.type === 'item') S.equipped[r.id] = true; else S.pet = r.id;
-      rewards.push({html:maryRewardIcon(r.id), label:'Gewonnen!', name:r.name + ' für Mary'});
+      rewards.push({html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'});
     }
     save();
     const other = partsDone(t, t.pairs.length).indexOf(false);
@@ -1152,9 +1154,11 @@ function finishPrac(){
 }
 
 /* ================= Garderobe / Haustier / Landschaft ================= */
-function maryRewardIcon(id){
+function maryRewardIcon(id, big){
   const r = REWARDS.find(x=>x.id===id);
-  if (r.type==='pet') return '<svg viewBox="-20 -18 180 175" width="48" height="48" aria-hidden="true">' + petSVG(id) + '</svg>';
+  if (r.type==='pet') return big
+    ? '<svg viewBox="-10 -12 160 172" width="104" height="112" aria-hidden="true">' + petSVG(id, 0, 0, {intro:true}) + '</svg>'
+    : '<svg viewBox="-6 6 152 152" width="52" height="52" aria-hidden="true">' + petSVG(id, 0, 0, {still:true}) + '</svg>';
   const boxes = {necklace:'272 138 54 50', clip:'318 20 50 54', bow:'224 0 66 66', tiara:'262 -18 80 44', bracelet:'368 436 36 40', sparkles:'118 108 44 44'};
   return '<svg viewBox="' + boxes[id] + '" width="44" height="44" aria-hidden="true">' + maryItemSVG(id) + '</svg>';
 }
@@ -1174,7 +1178,8 @@ function renderWardrobe(){
 function renderPets(){
   const box = $('#petBox'); box.textContent='';
   if (S.pet && isUnlocked(S.pet)) {
-    box.innerHTML = '<svg viewBox="-25 -55 190 215" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + '">' + petSVG(S.pet) + petAccSVG(S.pet, S.accEq) + '</svg>';
+    const intro = renderPets.last !== S.pet; renderPets.last = S.pet;
+    box.innerHTML = '<svg viewBox="-12 -16 164 172" role="img" aria-label="' + REWARDS.find(r=>r.id===S.pet).name + ' – antippen, dann hüpft es">' + petSVG(S.pet, 0, 0, {intro, acc:S.accEq}) + '</svg>';
     calmMotion(box);
   } else {
     box.append(el('div',{style:'padding:20px;text-align:center;font-weight:800;line-height:1.45', text:'Noch kein Haustier – schaffe ' + plural(Math.max(1, 3 - passedCount()),'Thema','Themen') + ' in NMG, Deutsch, Chemie, M&I oder Kantone. Die Accessoires aus Mathe sammelst du schon jetzt!'}));
