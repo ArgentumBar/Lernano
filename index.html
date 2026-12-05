@@ -120,6 +120,9 @@ nav.tabs button[aria-current="page"] svg{transform:scale(1.08)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .reward{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--pinkT);border-radius:24px;padding:14px 16px}
 .reward .ic{width:56px;height:56px;border-radius:18px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reward .ic:has(.bigpet){width:120px;height:128px;border-radius:22px;background:radial-gradient(120% 80% at 50% 85%,#7A5BC4 0%,#4E3490 70%)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgrid .btn{padding:11px 10px;font-size:16px;min-height:0}
 .score{font-family:'Baloo 2',sans-serif;font-size:64px;font-weight:800;color:var(--mint);line-height:1}
 .err{background:#FFD6E4;color:#6E1530;border-radius:20px;padding:14px 16px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -168,6 +171,12 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
 </style>
 </head>
 <body>
+<div id="testBar" hidden style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;background:#FFD86B;color:#2B1A4F;font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.25)">
+  <span>Testmodus</span>
+  <button id="testBarMenu" style="border:0;border-radius:999px;padding:5px 12px;font:inherit;background:#2B1A4F;color:#fff">Menü</button>
+  <button id="testBarExit" style="border:0;border-radius:999px;padding:5px 12px;font:inherit;background:#FF5FA8;color:#fff">Beenden</button>
+</div>
+
 <div class="app" id="app">
   <div class="blob" style="top:-90px;right:-90px;width:260px;height:260px;background:#3D2670"></div>
   <div class="blob" style="top:540px;left:-120px;width:240px;height:240px;background:#35215F"></div>
@@ -225,6 +234,28 @@ details.card summary{cursor:pointer;font-weight:800;min-height:28px}
     </div>
     <div id="updMsg" aria-live="polite" style="text-align:center;font-weight:800;color:var(--mint)"></div>
     <div style="text-align:center"><button class="parentlink" data-go="parents" id="parentLink">Für Eltern: neue Themen erstellen</button></div>
+    <div style="text-align:center"><button class="parentlink" id="testLink">Testbereich für Eltern</button></div>
+  </section>
+
+  <!-- TESTBEREICH -->
+  <section class="screen" id="s-test" aria-labelledby="h-test">
+    <div><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Start</button></div>
+    <h1 id="h-test" style="font-size:34px;font-weight:800">Testbereich</h1>
+    <p class="muted" style="margin:0;font-weight:700;line-height:1.45">Hier ist alles freigeschaltet: alle Belohnungen, Haustiere, Accessoires, die ganze Landschaft und alle Voci-Schritte. Quiz, Voci und Mathe funktionieren normal. Nichts davon wird gespeichert – Marys echter Stand bleibt unverändert.</p>
+    <div class="card white" style="display:flex;flex-direction:column;gap:10px;border-radius:30px">
+      <div class="lbl">Ansehen</div>
+      <div class="tgrid">
+        <button class="btn btn-mint" data-go="home">Startseite</button>
+        <button class="btn btn-mint" data-go="wardrobe">Garderobe</button>
+        <button class="btn btn-mint" data-go="pets">Haustiere</button>
+        <button class="btn btn-mint" data-go="land">Landschaft</button>
+      </div>
+      <div class="lbl">Gewinn-Anzeige ausprobieren</div>
+      <div class="tgrid" id="testWins"></div>
+      <div class="lbl">Fächer</div>
+      <div class="tgrid" id="testSubj"></div>
+    </div>
+    <button class="btn btn-pink" id="testExit">Testbereich beenden</button>
   </section>
 
   <!-- FACH -->
@@ -448,8 +479,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
-const APP_VERSION = 7;
-const WHATS_NEW = 'Neue Haustiere: Koala, Schwarzer Panther, Maine-Coon-Katze und Australian Shepherd – echte Fotos, die atmen, blinzeln, mit dem Schwanz wedeln und sich umdrehen. Tipp das Haustier an, dann hüpft es!';
+const APP_VERSION = 8;
+const WHATS_NEW = 'Haustiere erscheinen auf der Startseite jetzt dreimal so gross. Neu: Testbereich für Eltern (ganz unten auf der Startseite).';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -477,12 +508,13 @@ function allItems(){ return BUILTIN_TOPICS.concat(S.topics || []); }
 function itemById(id){ return allItems().find(t=>t.id===id); }
 function itemsOf(subj){ return allItems().filter(t=>subjectOf(t)===subj); }
 function passedCount(){ return (S.passed||[]).length; }
-function unlockedCount(){ return Math.max(0, Math.min(REWARDS.length, passedCount() - 1)); }
+let TEST = null;   // Testmodus: alles offen, nichts wird gespeichert
+function unlockedCount(){ if (TEST) return REWARDS.length; return Math.max(0, Math.min(REWARDS.length, passedCount() - 1)); }
 function isUnlocked(id){ const i = REWARDS.findIndex(r=>r.id===id); return i>-1 && i < unlockedCount(); }
 function needFor(id){ const i = REWARDS.findIndex(r=>r.id===id); return (i+2) - passedCount(); }
 function levelName(){ return (LEVELS.find(l=>l[0]===S.level)||LEVELS[0])[1]; }
-function landCount(){ return Math.min(S.land||0, LAND_ITEMS.length); }
-function accCount(){ return Math.min(S.acc||0, ACC.length); }
+function landCount(){ if (TEST) return LAND_ITEMS.length; return Math.min(S.land||0, LAND_ITEMS.length); }
+function accCount(){ if (TEST) return ACC.length; return Math.min(S.acc||0, ACC.length); }
 function accUnlocked(id){ return ACC.findIndex(a=>a.id===id) < accCount(); }
 
 /* ================= Speichern ================= */
@@ -518,6 +550,7 @@ function updateDots(){
 function markSeen(k){ const n = seenNow(); S.seen = Object.assign({}, S.seen, {[k]: n[k]}); }
 function save(){
   updateDots();
+  if (TEST) return;
   try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
   if (!dbRef) return;
   clearTimeout(saveTimer);
@@ -541,7 +574,7 @@ async function initDb(){
 }
 
 /* ================= Figur & Haustier ================= */
-function petLayer(pet){ return petSVG(pet, 22, 752, {acc:S.accEq}); }
+function petLayer(pet){ return '<g transform="translate(-205 432) scale(3)">' + petSVG(pet, 0, 0, {acc:S.accEq, intro:true}) + '</g>'; }
 function figureSVG(){
   let inner = '';
   for (const id of ITEM_ORDER) if (S.equipped[id] && isUnlocked(id)) inner += maryItemSVG(id);
@@ -567,7 +600,7 @@ function describeOutfit(){
 }
 
 /* ================= Navigation ================= */
-const TAB_OF = {home:'home', subject:'home', read:'home', quiz:'home', voci:'home', prac:'home', result:'home', add:'home', parents:'home', loading:'home', backup:'home', wardrobe:'wardrobe', pets:'pets', land:'land'};
+const TAB_OF = {test:'home', home:'home', subject:'home', read:'home', quiz:'home', voci:'home', prac:'home', result:'home', add:'home', parents:'home', loading:'home', backup:'home', wardrobe:'wardrobe', pets:'pets', land:'land'};
 let curSubject = 'nmg', curItemId = null;
 function go(name){
   if (name !== 'prac' && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch(e){} }
@@ -924,7 +957,7 @@ function openVoci(id){
   const v = S.voci[id] || {};
   const box = $('#vociSteps'); box.textContent='';
   [1,2,3].forEach(k=>{
-    const done = !!v['s'+k], open = k===1 || !!v['s'+(k-1)];
+    const done = !!v['s'+k], open = !!TEST || k===1 || !!v['s'+(k-1)];
     const b = el('button',{class:'step' + (done?' done':'')},
       el('span',{class:'num', html: done ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : String(k)}),
       el('span',{}, el('b',{text:'Schritt ' + k + ': ' + STEP_INFO[k].name}), el('span',{class:'d', text: !open ? 'Zuerst Schritt ' + (k-1) + ' schaffen' : hasProgress(id + '#s' + k) ? 'Weitermachen, wo du aufgehört hast' : STEP_INFO[k].d})));
@@ -1157,7 +1190,7 @@ function finishPrac(){
 function maryRewardIcon(id, big){
   const r = REWARDS.find(x=>x.id===id);
   if (r.type==='pet') return big
-    ? '<svg viewBox="-10 -12 160 172" width="104" height="112" aria-hidden="true">' + petSVG(id, 0, 0, {intro:true}) + '</svg>'
+    ? '<svg class="bigpet" viewBox="-10 -12 160 172" width="112" height="120" aria-hidden="true">' + petSVG(id, 0, 0, {intro:true}) + '</svg>'
     : '<svg viewBox="-6 6 152 152" width="52" height="52" aria-hidden="true">' + petSVG(id, 0, 0, {still:true}) + '</svg>';
   const boxes = {necklace:'272 138 54 50', clip:'318 20 50 54', bow:'224 0 66 66', tiara:'262 -18 80 44', bracelet:'368 436 36 40', sparkles:'118 108 44 44'};
   return '<svg viewBox="' + boxes[id] + '" width="44" height="44" aria-hidden="true">' + maryItemSVG(id) + '</svg>';
@@ -1560,6 +1593,30 @@ function renderAll(){
 }
 loadLocal();
 if (!(window.claude && typeof claude.use === 'function')) { const pl = $('#parentLink'); if (pl) pl.hidden = true; }
+
+/* ================= Testbereich ================= */
+function enterTest(){
+  if (!TEST) { TEST = {real: S}; S = JSON.parse(JSON.stringify(S)); }
+  $('#testBar').hidden = false; document.body.style.paddingTop = '38px';
+  const w = $('#testWins'); w.textContent = '';
+  REWARDS.filter(r=>r.type==='pet').forEach(r=>w.append(el('button',{class:'btn btn-pink', text:r.name, onclick:()=>{
+    S.pet = r.id;
+    showResult({title:'Super gemacht!', score:1, text:'So sieht es aus, wenn Mary ein Haustier gewinnt.', rewards:[{html:maryRewardIcon(r.id, true), label:'Gewonnen!', name:r.name + ' für Mary'}],
+      buttons:[{cls:'btn-mint', label:'Zurück zum Testbereich', fn:()=>go('test')}]});
+  }})));
+  const sj = $('#testSubj'); sj.textContent = '';
+  Object.keys(SUBJECTS).forEach(k=>sj.append(el('button',{class:'btn btn-mint', text:SUBJECTS[k].name, onclick:()=>{ curSubject = k; go('subject'); }})));
+  go('test');
+}
+function exitTest(){
+  if (TEST) { S = TEST.real; TEST = null; }
+  $('#testBar').hidden = true; document.body.style.paddingTop = '';
+  renderPets.last = null; go('home');
+}
+$('#testLink').addEventListener('click', enterTest);
+$('#testExit').addEventListener('click', exitTest);
+$('#testBarExit').addEventListener('click', exitTest);
+$('#testBarMenu').addEventListener('click', ()=>go('test'));
 
 /* ================= Updates (nur in der installierten Web-App) ================= */
 const CAN_UPDATE = 'serviceWorker' in navigator && !(window.claude && typeof claude.use === 'function') && (location.protocol === 'https:' || location.hostname === 'localhost');
