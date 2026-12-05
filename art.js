@@ -126,7 +126,7 @@ function rotVals(vals, px, py){ return vals.split(';').map(a=>`${a} ${px} ${py}`
    opts.still : ohne Animation (kleine Symbole) */
 function petSVG(pet, x=0, y=0, opts={}){
   const k = petKey(pet), P = PHOTO_PETS[k], M = PET_MOTION[k], u = artUid();
-  const [bx, by, bw, bh] = P.box, img = n => `pet-${k}-${n}.webp`;
+  const [bx, by, bw, bh] = P.box, img = n => `pet-${k}-${n}.webp?v=${typeof APP_VERSION !== 'undefined' ? APP_VERSION : 1}`;
   const still = !!opts.still;
   const acc = opts.acc ? petAccParts(k, opts.acc) : {head:'', body:''};
   const headAnim = still ? '' : `<animateTransform attributeName="transform" type="rotate" values="${rotVals(M.head, P.neck[0], P.neck[1])}" keyTimes="0;0.18;0.42;0.6;0.82;1" dur="${M.headDur}s" repeatCount="indefinite" calcMode="spline" keySplines="${'0.45 0 0.55 1;'.repeat(5).slice(0,-1)}"/>`;
