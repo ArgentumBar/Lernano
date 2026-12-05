@@ -139,6 +139,24 @@ nav.tabs button[aria-current="page"] svg{transform:scale(1.08)}
 .t8{background:#A8E06C}
 .t9{background:#FF8A80}
 .t6{background:var(--card);color:#fff;border:2px dashed var(--pinkT)!important}
+.world{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wtile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border:0;border-radius:20px;background:var(--card);color:var(--wc);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--wc) 45%,transparent)}
+.wtile b{color:#fff;font-size:10.5px;font-weight:800;line-height:1.1;text-align:center;letter-spacing:-.2px;white-space:nowrap}
+.wtile .navdot{position:absolute;top:6px;right:8px}
+.chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.charcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:26px;border:3px solid transparent;background:var(--card);color:#fff}
+.charcard img{height:230px;width:auto}
+.charcard b{font-family:'Baloo 2',sans-serif;font-size:22px;line-height:1}
+.charcard .sub{font-size:13px;font-weight:700;color:#CFC3EE}
+.charcard[aria-pressed="true"]{border-color:var(--pink);background:#4A2B7A}
+.charcard.locked img{filter:grayscale(.8) brightness(.8)}
+.charcard.soon{justify-content:center;min-height:300px;border:3px dashed #6A54A0;background:transparent;color:#CFC3EE;text-align:center;font-weight:800}
+.landpick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.landpick button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:2px solid #6A54A0;background:var(--card);color:#fff;font-weight:800;font-size:15px}
+.landpick button[aria-pressed="true"]{background:#6FB6FF;border-color:#6FB6FF;color:#16284A}
+.landpick button.soon{opacity:.7;border-style:dashed}
+.landsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:3/2;border-radius:24px;border:3px dashed #6A54A0;color:#CFC3EE;font-weight:800;text-align:center;padding:16px}
+.landsoon b{font-family:'Baloo 2',sans-serif;font-size:26px;color:#fff}
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .subjects .tile{min-height:76px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
 .subjects .tile svg{flex-shrink:0}
@@ -263,6 +281,14 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
           <span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2B1A4F" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
         </div>
       </div>
+    </div>
+    <h2 class="sechead">Meine Welt</h2>
+    <div class="world">
+      <button class="wtile" data-go="chars" style="--wc:#FF5FA8"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><b>Charaktere</b><span class="navdot" id="dotC" hidden></span></button>
+      <button class="wtile" data-go="wardrobe" style="--wc:#FFC93C"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3"/><path d="M12 8 2.5 15.5A1.5 1.5 0 0 0 3.4 18h17.2a1.5 1.5 0 0 0 .9-2.5Z"/></svg><b>Garderobe</b></button>
+      <button class="wtile" data-go="pets" style="--wc:#3FD9B5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-5.5 3.5-5.5 6a2.5 2.5 0 0 0 3 2.4c1-.2 1.7-.6 2.5-.6s1.5.4 2.5.6a2.5 2.5 0 0 0 3-2.4c0-2.5-2.5-6-5.5-6Z"/></svg><b>Haustiere</b></button>
+      <button class="wtile" data-go="land" style="--wc:#6FB6FF"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 7-11 4 6 3-4 6 9Z"/><circle cx="17" cy="5" r="2"/></svg><b>Landschaften</b></button>
+      <button class="wtile" data-go="room" style="--wc:#FF9A6B"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><b>Haus</b></button>
     </div>
     <h2 class="sechead">Was lernen wir heute?</h2>
     <div class="subjects">
@@ -472,15 +498,23 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
     <h1 id="h-wardrobe" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Garderobe<span class="coinslot"></span></h1>
     <div class="hintpill">Mit deinen Münzen schaltest du Kleider und Schmuck frei. Tippe auf etwas Gesperrtes, um es zu kaufen.</div>
     <div class="card" style="border-radius:32px"><div class="stage" id="wardStage" style="height:280px"><div class="glow"></div></div></div>
-    <div class="sectionlabel">Figur & Kleider</div>
+    <div class="row" style="justify-content:space-between;align-items:center"><div class="sectionlabel" id="lookLabel" style="margin:0">Kleider</div><button class="chip" data-go="chars">Charakter wechseln</button></div>
     <div class="looks" id="lookGrid"></div>
     <div class="sectionlabel">Schmuck & Accessoires</div>
     <div class="grid2" id="itemGrid"></div>
   </section>
 
+  <!-- CHARAKTERE -->
+  <section class="screen" id="s-chars" aria-labelledby="h-chars">
+    <div><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Start</button></div>
+    <h1 id="h-chars" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Charaktere<span class="coinslot"></span></h1>
+    <div class="hintpill">Wähle, mit welcher Figur du spielst. Neue Charaktere schaltest du mit Münzen frei. Kleider wechselst du in der Garderobe.</div>
+    <div class="chars" id="charGrid"></div>
+  </section>
+
   <!-- ZIMMER -->
   <section class="screen" id="s-room" aria-labelledby="h-room">
-    <h1 id="h-room" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Mein Zimmer<span class="coinslot"></span></h1>
+    <h1 id="h-room" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Mein Haus<span class="coinslot"></span></h1>
     <div class="roombox" id="roomBox"></div>
     <div class="row" style="gap:8px;justify-content:space-between;align-items:center">
       <div class="muted small" id="roomHint" style="font-weight:800;flex:1">Ziehe die Möbel an ihren Platz.</div>
@@ -504,8 +538,10 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
 
   <!-- LANDSCHAFT -->
   <section class="screen" id="s-land" aria-labelledby="h-land">
-    <h1 id="h-land" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Meine Landschaft<span class="coinslot"></span></h1>
-    <div class="landwrap"><button class="scene" id="landBox" aria-label="Landschaft vergrössern"></button><span class="landzoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Antippen zum Vergrössern</span></div>
+    <h1 id="h-land" style="font-size:34px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px">Landschaften<span class="coinslot"></span></h1>
+    <div class="landpick" id="landPick" role="group" aria-label="Landschaft wählen"></div>
+    <div class="landsoon" id="landSoon" hidden></div>
+    <div class="landwrap" id="landWrap"><button class="scene" id="landBox" aria-label="Landschaft vergrössern"></button><span class="landzoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Antippen zum Vergrössern</span></div>
     <div class="hintpill" id="landInfo"></div>
     <div class="grid2" id="landGrid"></div>
   </section>
@@ -516,15 +552,15 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <button data-tab="wardrobe" style="--c:#C98A00;--bg:#FFE9A8"><span class="navdot" id="dotW" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3"/><path d="M12 8 2.5 15.5A1.5 1.5 0 0 0 3.4 18h17.2a1.5 1.5 0 0 0 .9-2.5Z"/></svg>Garderobe</button>
   <button data-tab="pets" style="--c:#159C7E;--bg:#C8F5EA"><span class="navdot" id="dotP" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-5.5 3.5-5.5 6a2.5 2.5 0 0 0 3 2.4c1-.2 1.7-.6 2.5-.6s1.5.4 2.5.6a2.5 2.5 0 0 0 3-2.4c0-2.5-2.5-6-5.5-6Z"/></svg>Haustier</button>
   <button data-tab="land" style="--c:#2A78C8;--bg:#CFE6FF"><span class="navdot" id="dotL" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 7-11 4 6 3-4 6 9Z"/><circle cx="17" cy="5" r="2"/></svg>Landschaft</button>
-  <button data-tab="room" style="--c:#B5603A;--bg:#FFE0CC"><span class="navdot" id="dotR" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Zimmer</button>
+  <button data-tab="room" style="--c:#B5603A;--bg:#FFE0CC"><span class="navdot" id="dotR" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6"/><path d="M5 9V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Haus</button>
 </nav>
 
-<script src="art.js?v=15"></script>
-<script src="room.js?v=15"></script>
-<script src="mathgen.js?v=15"></script>
-<script src="scene.js?v=15"></script>
-<script src="topics.js?v=15"></script>
-<script src="topics2.js?v=15"></script>
+<script src="art.js?v=16"></script>
+<script src="room.js?v=16"></script>
+<script src="mathgen.js?v=16"></script>
+<script src="scene.js?v=16"></script>
+<script src="topics.js?v=16"></script>
+<script src="topics2.js?v=16"></script>
 <script>
 "use strict";
 /* ================= Grunddaten ================= */
@@ -550,8 +586,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jede richtige Antwort bringt Münzen.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede richtige Antwort bringt 2 Münzen.'}
 };
-const APP_VERSION = 15;
-const WHATS_NEW = 'Neu: Münzen! Jede richtige Antwort bringt Münzen, schwierige mehr. Damit schaltest du selbst frei, was du willst. Beim ersten Start meldest du dich mit deinem Namen an. Vorlesen nur noch mit Frauenstimmen.';
+const APP_VERSION = 16;
+const WHATS_NEW = 'Neu auf der Startseite: «Meine Welt» mit Charaktere, Garderobe, Haustiere, Landschaften und Haus. Charaktere lassen sich wählen, die Landschaften kommen nach und nach dazu.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -563,6 +599,19 @@ const LOOKS = [
   {id:'look-o2', name:'Lia im Lila-Shirt', img:'look-o2.webp?v=12', fit:{head:[300,166,-8,1.06,298,146], neck:[300,163,0,1,298,146], wrist:[382,360,-20,1,385,450]}},
   {id:'look-o1', name:'Lia mit Rock',     img:'look-o1.webp?v=12', fit:{head:[306,168,-12,1.1,298,146], neck:[306,165,0,1,298,146]}}
 ];
+/* Charaktere: jede Figur hat eigene Kleider; das erste Outfit gehört zum Charakter dazu */
+const CHARACTERS = [
+  {id:'mary', name:'Mary', looks:['mary']},
+  {id:'lia',  name:'Lia',  looks:['look-o3','look-o2','look-o1']}
+];
+const LOOK_SHORT = {'mary':'Original', 'look-o3':'Hoodie', 'look-o2':'Lila-Shirt', 'look-o1':'Rock & Pulli'};
+function charOfLook(id){ return CHARACTERS.find(c=>c.looks.includes(id)) || CHARACTERS[0]; }
+function curChar(){ return charOfLook(curLook().id); }
+function chooseChar(c){
+  S.lookOf = S.lookOf || {};
+  const L = S.lookOf[c.id] && owns(S.lookOf[c.id]) ? S.lookOf[c.id] : c.looks[0];
+  S.look = L; save();
+}
 function curLook(){ const l = LOOKS.find(x=>x.id === S.look); return l && owns(l.id) ? l : (LOOKS.find(x=>x.id === S.startLook) || LOOKS[0]); }
 function starUnlocked(id){ return owns(id); }
 /* ================= Münzen & Errungenschaften ================= */
@@ -574,7 +623,8 @@ const SHOP = {
   look: {base:35, step:30, name:'Kleider'},
   room: {base:12, step:7,  name:'Zimmer'},
   acc:  {base:10, step:5,  name:'Accessoire'},
-  land: {base:6,  step:3,  name:'Landschaft'}
+  land: {base:6,  step:3,  name:'Landschaft'},
+  char: {base:60, step:60, name:'Charakter'}
 };
 const LAND_ALL_PRICE = 150;
 let RUN = {coins:0};   // Münzen der laufenden Übung (für die Ergebnis-Anzeige)
@@ -584,10 +634,19 @@ function catOf(id){
   if (typeof roomItem === 'function' && roomItem(id)) return 'room';
   if (ACC.some(a=>a.id === id)) return 'acc';
   if (String(id).startsWith('land:')) return 'land';
+  if (String(id).startsWith('char:')) return 'char';
   return null;
 }
-function owns(id){ return !!TEST || id === 'mary' || id === (S.startLook || 'mary') || !!(S.owned && S.owned[id]); }
-function ownedIn(cat){ return Object.keys(S.owned || {}).filter(id=>catOf(id) === cat && id !== 'land:all').length; }
+function owns(id){
+  if (TEST || id === 'mary' || id === 'char:mary') return true;
+  if (S.owned && S.owned[id]) return true;
+  const st = S.startLook || 'mary';
+  if (id === st) return true;
+  if (String(id).startsWith('char:')) { const c = CHARACTERS.find(x=>'char:' + x.id === id); return !!c && c.looks.includes(st); }
+  const c = CHARACTERS.find(x=>x.looks[0] === id);   // erstes Outfit kommt mit dem Charakter
+  return !!c && owns('char:' + c.id);
+}
+function ownedIn(cat){ return Object.keys(S.owned || {}).filter(id=>catOf(id) === cat && id !== 'land:all' && !CHARACTERS.some(c=>c.looks[0] === id)).length; }
 function priceOf(id){ if (id === 'land:all') return LAND_ALL_PRICE; const c = SHOP[catOf(id)]; return c.base + c.step * ownedIn(catOf(id)); }
 function coins(){ return S.coins || 0; }
 function addCoins(n){ if (TEST || !n) return; S.coins = coins() + n; RUN.coins += n; updateCoinPills(); }
@@ -620,7 +679,7 @@ function buy(id, name, iconHtml, after){
   box.append(el('div',{class:'sheet-ic', html:iconHtml}), el('h3',{text:name}));
   if (have >= price) {
     box.append(el('p',{html:'Für <b>' + price + '</b> Münzen freischalten?<br><span class="muted">Du hast ' + have + ' Münzen.</span>'}),
-      el('button',{class:'btn btn-pink', text:'Ja, freischalten', onclick:()=>{ S.owned = S.owned || {}; S.owned[id] = true; S.coins = have - price; ov.remove(); save(); confetti(); after && after(); }}),
+      el('button',{class:'btn btn-pink', text:'Ja, freischalten', onclick:()=>{ S.owned = S.owned || {}; S.owned[id] = true; S.coins = have - price; ov.remove(); save(); updateCoinPills(); confetti(); after && after(); }}),
       el('button',{class:'btn btn-ghost', text:'Lieber sparen', onclick:()=>ov.remove()}));
   } else {
     box.append(el('p',{html:'Kostet <b>' + price + '</b> Münzen. Dir fehlen noch <b>' + (price - have) + '</b>.<br><span class="muted">Löse Aufgaben, dann kommen die Münzen. Schwierige Aufgaben bringen mehr!</span>'}),
@@ -743,13 +802,14 @@ function loadLocal(){
 function seenNow(){
   return {w: REWARDS.filter(r=>r.type==='item' && isUnlocked(r.id)).length + LOOKS.filter(l=>l.id !== 'mary' && l.id !== S.startLook && starUnlocked(l.id)).length,
           r: ROOM_ITEMS.filter(it=>starUnlocked(it.id)).length,
+          c: CHARACTERS.filter(c=>owns('char:' + c.id)).length - 1,
           p: REWARDS.filter(r=>r.type==='pet' && isUnlocked(r.id)).length + accCount(),
           l: landCount()};
 }
 function updateDots(){
   try {
     const n = seenNow(), seen = S.seen || {};
-    $('#dotW').hidden = !(n.w > (seen.w||0)); $('#dotP').hidden = !(n.p > (seen.p||0)); $('#dotL').hidden = !(n.l > (seen.l||0)); $('#dotR').hidden = !(n.r > (seen.r||0));
+    $('#dotW').hidden = !(n.w > (seen.w||0)); $('#dotP').hidden = !(n.p > (seen.p||0)); $('#dotL').hidden = !(n.l > (seen.l||0)); $('#dotR').hidden = !(n.r > (seen.r||0)); $('#dotC').hidden = !(n.c > (seen.c||0));
   } catch(e){}
 }
 function markSeen(k){ const n = seenNow(); S.seen = Object.assign({}, S.seen, {[k]: n[k]}); }
@@ -817,14 +877,14 @@ function describeOutfit(){
 }
 
 /* ================= Navigation ================= */
-const TAB_OF = {room:'room', test:'home', home:'home', subject:'home', read:'home', quiz:'home', voci:'home', prac:'home', result:'home', add:'home', parents:'home', loading:'home', backup:'home', wardrobe:'wardrobe', pets:'pets', land:'land'};
+const TAB_OF = {chars:'home', room:'room', test:'home', home:'home', subject:'home', read:'home', quiz:'home', voci:'home', prac:'home', result:'home', add:'home', parents:'home', loading:'home', backup:'home', wardrobe:'wardrobe', pets:'pets', land:'land'};
 let curSubject = 'nmg', curItemId = null;
 function go(name){
   if (name !== 'prac' && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch(e){} }
   $$('.screen').forEach(s=>s.classList.toggle('active', s.id === 's-' + name));
   $$('nav.tabs button').forEach(b=>{ if (b.dataset.tab === TAB_OF[name]) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  ({home:renderHome, subject:renderSubject, wardrobe:renderWardrobe, pets:renderPets, land:renderLand, parents:renderParents, room:renderRoom}[name] || (()=>{}))();
-  if (name === 'wardrobe' || name === 'pets' || name === 'land' || name === 'room') { markSeen({wardrobe:'w', pets:'p', land:'l', room:'r'}[name]); save(); }
+  ({home:renderHome, subject:renderSubject, wardrobe:renderWardrobe, pets:renderPets, land:renderLand, parents:renderParents, room:renderRoom, chars:renderChars}[name] || (()=>{}))();
+  if (['wardrobe','pets','land','room','chars'].includes(name)) { markSeen({wardrobe:'w', pets:'p', land:'l', room:'r', chars:'c'}[name]); save(); }
   $$('.coinslot').forEach(c=>{ c.textContent = ''; c.append(coinPill()); });
   updateDots();
   window.scrollTo(0,0);
@@ -853,7 +913,7 @@ function renderHome(){
   else {
     const cheapest = Math.min(...cands.map(priceOf));
     pct = Math.min(100, Math.round(100 * coins() / cheapest));
-    txt.append(coinPill(), coins() >= cheapest ? ' Du kannst dir etwas Neues holen! Schau in Garderobe, Haustier, Landschaft oder Zimmer.' : ' Noch ' + (cheapest - coins()) + ' Münzen bis zur nächsten Belohnung.');
+    txt.append(coinPill(), coins() >= cheapest ? ' Du kannst dir etwas Neues holen! Schau unten in «Meine Welt».' : ' Noch ' + (cheapest - coins()) + ' Münzen bis zur nächsten Belohnung.');
   }
   $('#progBar').style.width = pct + '%';
   $('#progBarWrap').setAttribute('aria-valuenow', pct);
@@ -1479,12 +1539,15 @@ function lockedItem(sub){ const b = el('button',{class:'item locked', html:LOCK}
 function renderWardrobe(){
   renderFigure('wardStage', 270);
   const lg = $('#lookGrid'); lg.textContent = '';
-  LOOKS.forEach(L=>{
+  const C = curChar();
+  $('#lookLabel').textContent = 'Kleider von ' + C.name;
+  LOOKS.filter(L=>C.looks.includes(L.id)).forEach(L=>{
     const open = owns(L.id);
     const b = el('button',{class:'look' + (open ? '' : ' locked'), 'aria-pressed':String(curLook().id === L.id)});
-    b.append(el('img',{src:L.img, alt:''}), el('span',{text:L.name}));
-    if (open) b.addEventListener('click', ()=>{ S.look = L.id; save(); renderWardrobe(); });
-    else { b.append(el('span',{class:'price', html:COIN + ' ' + priceOf(L.id)})); b.addEventListener('click', ()=>buy(L.id, L.name, '<img src="' + L.img + '" alt="" style="height:120px">', ()=>{ S.look = L.id; save(); renderWardrobe(); })); }
+    b.append(el('img',{src:L.img, alt:''}), el('span',{text:LOOK_SHORT[L.id] || L.name}));
+    const wear = ()=>{ S.look = L.id; S.lookOf = S.lookOf || {}; S.lookOf[C.id] = L.id; save(); renderWardrobe(); };
+    if (open) b.addEventListener('click', wear);
+    else { b.append(el('span',{class:'price', html:COIN + ' ' + priceOf(L.id)})); b.addEventListener('click', ()=>buy(L.id, L.name, '<img src="' + L.img + '" alt="" style="height:120px">', wear)); }
     lg.append(b);
   });
   const g = $('#itemGrid'); g.textContent='';
@@ -1522,6 +1585,32 @@ function renderPets(){
     pg.append(b);
   });
 }
+/* ================= Charaktere ================= */
+function renderChars(){
+  const g = $('#charGrid'); g.textContent = '';
+  const cur = curChar();
+  CHARACTERS.forEach(c=>{
+    const first = LOOKS.find(l=>l.id === c.looks[0]), open = owns('char:' + c.id);
+    const nOut = c.looks.filter(owns).length;
+    const b = el('button',{class:'charcard' + (open ? '' : ' locked'), 'aria-pressed':String(cur.id === c.id)});
+    b.append(el('img',{src:first.img, alt:''}), el('b',{text:c.name}),
+      el('span',{class:'sub', text: open ? (cur.id === c.id ? 'Deine Figur · ' : '') + plural(nOut, 'Outfit', 'Outfits') + (c.looks.length > nOut ? ' von ' + c.looks.length : '') : plural(c.looks.length, 'Outfit', 'Outfits')}));
+    if (open) b.addEventListener('click', ()=>{ chooseChar(c); renderChars(); });
+    else { b.append(el('span',{class:'price', html:COIN + ' ' + priceOf('char:' + c.id)})); b.addEventListener('click', ()=>buy('char:' + c.id, c.name, '<img src="' + first.img + '" alt="" style="height:140px">', ()=>{ chooseChar(c); renderChars(); })); }
+    g.append(b);
+  });
+  g.append(el('div',{class:'charcard soon', text:'Weitere Charaktere kommen bald'}));
+}
+
+/* ================= Landschaften ================= */
+const LANDSCAPES = [
+  {id:'alpstein', name:'Alpstein'},
+  {id:'dschungel', name:'Dschungel', soon:true},
+  {id:'wueste', name:'Wüste', soon:true},
+  {id:'stadt', name:'Stadt', soon:true},
+  {id:'meer', name:'Meer', soon:true}
+];
+
 /* ================= Zimmer ================= */
 let roomSel = null;
 function renderRoom(){
@@ -1529,7 +1618,7 @@ function renderRoom(){
   ROOM_ITEMS.forEach(it=>{ if (starUnlocked(it.id) && !S.roomSeen.includes(it.id)) { S.roomSeen.push(it.id); const [x, y] = roomDefaultPos(it.id); S.room[it.id] = {x, y}; } });
   const box = $('#roomBox');
   const placed = {}; Object.entries(S.room).forEach(([id, p])=>{ if (starUnlocked(id)) placed[id] = p; });
-  box.innerHTML = roomSVG(placed, {sel: roomSel, attrs:'role="img" aria-label="Mein Zimmer"'});
+  box.innerHTML = roomSVG(placed, {sel: roomSel, attrs:'role="img" aria-label="Mein Haus"'});
   calmMotion(box);
   const n = ROOM_ITEMS.filter(it=>starUnlocked(it.id)).length;
   $('#roomCount').textContent = '(' + n + ' von ' + ROOM_ITEMS.length + ')';
@@ -1568,6 +1657,13 @@ function renderRoom(){
 })();
 
 function renderLand(){
+  const sel = LANDSCAPES.find(l=>l.id === S.landSel) || LANDSCAPES[0];
+  const pk = $('#landPick'); pk.textContent = '';
+  LANDSCAPES.forEach(l=>{ const b = el('button',{class:l.soon ? 'soon' : '', 'aria-pressed':String(l.id === sel.id), text:l.name});
+    b.addEventListener('click', ()=>{ S.landSel = l.id; save(); renderLand(); }); pk.append(b); });
+  const soon = !!sel.soon;
+  $('#landSoon').hidden = !soon; $('#landWrap').hidden = soon; $('#landInfo').hidden = soon; $('#landGrid').hidden = soon;
+  if (soon) { const box = $('#landSoon'); box.textContent = ''; box.append(el('b',{text:sel.name}), el('span',{text:'Diese Landschaft kommt bald! Bis dahin kannst du den Alpstein aus dem Nebel holen.'})); return; }
   const on = landOwned(), n = on.length;
   $('#landBox').innerHTML = landscapeSVG(on);
   const full = on.some(it=>it.id === 'all');

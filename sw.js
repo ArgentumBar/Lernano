@@ -1,5 +1,5 @@
 // Lernano – Offline-Speicher und Updates. Version wird vom Build-Skript gesetzt.
-const CACHE = 'lernano-v15';
+const CACHE = 'lernano-v16';
 const ASSETS = ['./', 'index.html', 'art.js', 'scene.js', 'topics.js', 'topics2.js', 'mathgen.js', 'room.js', 'look-o1.webp', 'look-o2.webp', 'look-o3.webp', 'mary.png', 'alpstein.jpg', 'manifest.webmanifest', 'pet-koala-body.webp', 'pet-koala-head.webp', 'pet-koala-lid0.webp', 'pet-koala-lid1.webp', 'pet-panther-body.webp', 'pet-panther-head.webp', 'pet-panther-lid0.webp', 'pet-panther-lid1.webp', 'pet-panther-tail.webp', 'pet-cat-body.webp', 'pet-cat-head.webp', 'pet-cat-lid0.webp', 'pet-cat-lid1.webp', 'pet-cat-tail.webp', 'pet-dog-body.webp', 'pet-dog-head.webp', 'pet-dog-lid0.webp', 'pet-dog-lid1.webp', 'pet-dog-tail.webp',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
