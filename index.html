@@ -462,9 +462,11 @@ button.scene{display:block;width:100%;padding:0;background:none;cursor:zoom-in;f
   <button data-tab="land" style="--c:#2A78C8;--bg:#CFE6FF"><span class="navdot" id="dotL" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 7-11 4 6 3-4 6 9Z"/><circle cx="17" cy="5" r="2"/></svg>Landschaft</button>
 </nav>
 
-<script src="art.js?v=11"></script>
-<script src="scene.js?v=11"></script>
-<script src="topics.js?v=11"></script>
+<script src="art.js?v=12"></script>
+<script src="mathgen.js?v=12"></script>
+<script src="scene.js?v=12"></script>
+<script src="topics.js?v=12"></script>
+<script src="topics2.js?v=12"></script>
 <script>
 "use strict";
 /* ================= Grunddaten ================= */
@@ -490,8 +492,8 @@ const SUBJECTS = {
   mi:      {name:'M&I',         kind:'topic', hint:'Medien und Informatik. Jedes geschaffte Thema bringt Mary etwas Neues für die Garderobe.'},
   kantone: {name:'Kantone',     kind:'pairs', hint:'Die App prüft deine Antworten selbst. Jede geschaffte Liste bringt Mary etwas Neues für die Garderobe.'}
 };
-const APP_VERSION = 11;
-const WHATS_NEW = 'Haustiere: ruhige Bewegungen ohne Springen.';
+const APP_VERSION = 12;
+const WHATS_NEW = 'Neu: Mathe-Trainer – wähle Art (Plus & Minus, Mal, Durch, Kettenrechnungen, Dezimalzahlen) und Niveau bis «Sehr schwierig». Dazu neue Themen: Alpen, Zeitformen, Aggregatzustände, Internet, 4 neue Voci und 2 neue Kantone-Spiele.';
 const LEVELS = [['5','5. Klasse'],['6','6. Klasse'],['s1','1. Sek'],['s2','2. Sek'],['s3','3. Sek']];
 const PASS = 0.8;
 const ITEM_ORDER = ['tiara','bow','clip','necklace','bracelet','sparkles'];
@@ -659,7 +661,31 @@ function renderSubject(){
   const list = $('#subjList'); list.textContent = '';
   const items = itemsOf(curSubject);
   if (!items.length) list.append(el('p',{class:'muted', style:'margin:0;font-weight:700', text:'Noch nichts da. Mama oder Papa können dir im Eltern-Bereich etwas erstellen.'}));
+  if (curSubject === 'mathe') list.append(trainerCard());
   items.forEach(t=>list.append(subjectCard(t)));
+}
+/* Mathe-Trainer: Art und Niveau selber wählen, jede Runde neue Aufgaben */
+function trainerCard(){
+  const c = S.mt || (S.mt = {type:'gemischt', level:2});
+  const card = el('div',{class:'card', style:'display:flex;flex-direction:column;gap:10px;padding:14px;border:3px solid var(--pink)'});
+  const chipRow = (opts, key) => { const row = el('div',{class:'chips'});
+    opts.forEach(o=>row.append(el('button',{class:'chip', 'aria-pressed': String(c[key] === o.id), text:o.name, onclick:()=>{ c[key] = o.id; save(); renderSubject(); }})));
+    return row; };
+  card.append(
+    el('div',{style:"font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.15", text:'Mathe-Trainer'}),
+    el('div',{class:'muted small', style:'font-weight:700', text:'Wähle, was du üben willst – jede Runde gibt es ' + MT_ROUND + ' neue Rechnungen mit Lösungsweg.'}),
+    el('div',{class:'lbl', text:'Art'}), chipRow(MT_TYPES, 'type'),
+    el('div',{class:'lbl', text:'Niveau'}), chipRow(MT_LEVELS, 'level'),
+    el('button',{class:'btn btn-pink', style:'min-height:48px;font-size:18px', text:'Los geht\'s', onclick:startTrainer}));
+  return card;
+}
+function startTrainer(){
+  const c = S.mt || {type:'gemischt', level:2};
+  const ty = MT_TYPES.find(x=>x.id === c.type) || MT_TYPES[5], lv = MT_LEVELS.find(x=>x.id === c.level) || MT_LEVELS[1];
+  const t = {id:'mt-' + ty.id + '-' + lv.id, type:'mathe', trainer:true, title:ty.name + ' · ' + lv.name, tasks:mtMake(ty.id, lv.id)};
+  curItemId = t.id; curSubject = 'mathe';
+  sess = newSession('math', t, t.tasks, 0, t.id + '#m0', 0, 1);
+  go('prac'); nextPrac();
 }
 function subjectCard(t){
   const ty = typeOf(t);
@@ -998,6 +1024,7 @@ function resumeSess(onRestart, fresh, shuffle){
   showResume('#pResume', resumed, onRestart);
 }
 function persistSess(){
+  if (sess.item && sess.item.trainer) return;
   saveProgress(sess.key, {n:sess.list.length, queue: sess.rated ? sess.queue.slice() : [sess.cur].concat(sess.queue), attempts:sess.attempts, solved:sess.solved, firstRight:sess.firstRight, gained:sess.gained.map(r=>r.ref).filter(Boolean)});
 }
 function startVoci(t, step, fresh){
@@ -1185,6 +1212,12 @@ function finishPrac(){
       rewards: sess.gained,
       buttons: (last ? [] : [{label:'Weiter zu Schritt ' + (step+1), cls:'btn-pink', fn:()=>startVoci(t, step+1)}])
         .concat([{label:'Meine Landschaft ansehen', cls:'btn-ghost', fn:()=>go('land')}, {label:'Zurück zum Voci', cls:'btn-mint', fn:()=>openVoci(t.id)}])});
+  } else if (t.trainer) {
+    save();
+    showResult({title: score >= PASS ? 'Super gerechnet!' : 'Runde geschafft!', score,
+      text:'Alle ' + n + ' Rechnungen gelöst. ' + (sess.gained.length ? 'Dein Haustier hat neue Accessoires.' : (accCount() >= ACC.length ? 'Dein Haustier hat schon alle Accessoires.' : '')),
+      rewards: sess.gained,
+      buttons:[{label:'Neue Runde', cls:'btn-pink', fn:startTrainer}, {label:'Andere Auswahl', cls:'btn-mint', fn:()=>go('subject')}]});
   } else {
     const d = (S.parts[t.id] || []).slice(); d[part] = true; S.parts[t.id] = d;
     S.best[t.id] = Math.max(S.best[t.id] || 0, score); save();
